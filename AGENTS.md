@@ -1,13 +1,34 @@
 # ATL ERP — Engineering & Backend Architecture README
 
 > **Handoff Guide for Antigravity**
-> This repository contains the complete, verified UI/UX prototype for **BuildGrid ERP**—a multi-vertical operational and financial ERP for brick manufacturing, construction projects, transport fleet settlements, and dealer/affiliate wholesale operations across **Desktop** and **Mobile PWA**.
+> This repository contains the complete, verified UI/UX prototype for **ATL ERP**—a multi-vertical operational and financial ERP for brick manufacturing, construction projects, transport fleet settlements, and dealer/affiliate wholesale operations across **Desktop** and **Mobile PWA**.
 
 ---
 
+## Locked Tech Stack
+
+- **Framework:** Next.js (App Router) + TypeScript
+    
+- **PWA Support:** Web App Manifest + Service Worker (installable on desktop & mobile, fast repeat loads, offline-ready app shell)
+    
+- **UI & Styling:** `shadcn/ui` (collapsible left sidebar for desktop + bottom nav for mobile field users)
+    
+- **Charts:** Apache ECharts (`echarts` + `echarts-for-react`, wrapped in a `ResizeObserver` base component)
+    
+- **Database & ORM:** Turso (libSQL) + Drizzle ORM (single database with indexes on filter/date/foreign-key columns)
+    
+- **Auth & RBAC:** Better Auth (Drizzle SQLite adapter, self-hosted in Turso)
+    
+- **Backups / Files:** Backblaze B2 (S3-compatible API for CSV/XLSX/PDF exports before clearing raw rows)
+    
+- **Exports:** CSV, Excel (`.xlsx` with calculated totals), and final Project PDF reports
+    
+- **Hosting:** Cloudflare Workers via OpenNext (`@opennextjs/cloudflare`)
+    
+
 ## 1. System Overview & Verticals
 
-BuildGrid ERP unifies four operational verticals under a single Super Admin P&L ledger, with strict **Role-Based Access Control (RBAC)** and **scoped external/field portals**:
+ATL ERP unifies four operational verticals under a single Super Admin P&L ledger, with strict **Role-Based Access Control (RBAC)** and **scoped external/field portals**:
 
 1. **Manufacturing** — Brick production tokens, brick deliveries, day-wage labour attendance & settlements, and monthly close. *(Note: Production is tracked by press/yard/batch—no kiln units.)*
 2. **Construction** — Active project sites, mason floor-work tokens, approval queues, and client billing/progress tracking.
