@@ -1,4 +1,4 @@
-# BuildGrid ERP — Engineering & Backend Architecture README
+# ATL ERP — Engineering & Backend Architecture README
 
 > **Handoff Guide for Antigravity**
 > This repository contains the complete, verified UI/UX prototype for **BuildGrid ERP**—a multi-vertical operational and financial ERP for brick manufacturing, construction projects, transport fleet settlements, and dealer/affiliate wholesale operations across **Desktop** and **Mobile PWA**.
