@@ -1,0 +1,985 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manufacturing Tokens &amp; Month-Close — BuildGrid ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'ink-active': '#14161D',
+        'on-ink-active': '#FFFFFF',
+        'light-primary': '#003BC3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2454E8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-soft': '#EEF2FF',
+        'light-on-primary-soft': '#1B4EE3',
+        'light-secondary': '#4B5B9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0E7FF',
+        'light-on-secondary-container': '#1E293B',
+        'light-tertiary': '#892B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F8FC',
+        'light-on-background': '#14161D',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#14161D',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FC',
+        'light-surface-container': '#F1F3F9',
+        'light-surface-container-high': '#E8EBF2',
+        'light-surface-container-highest': '#E0E3EC',
+        'light-on-surface-variant': '#525866',
+        'light-outline': '#747687',
+        'light-outline-variant': '#E5E7EB',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#2454E8',
+        'dark-on-primary-container': '#DADFFF',
+        'dark-primary-soft': '#1E293B',
+        'dark-on-primary-soft': '#B7C4FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1B2B68',
+        'dark-secondary-container': '#354583',
+        'dark-on-secondary-container': '#A6B5FB',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1EE',
+        'dark-surface': '#191B24',
+        'dark-on-surface': '#E2E1EE',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1E1F28',
+        'dark-surface-container-high': '#282933',
+        'dark-surface-container-highest': '#33343E',
+        'dark-on-surface-variant': '#C4C5D8',
+        'dark-outline': '#8E90A1',
+        'dark-outline-variant': '#2E3039',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Hubot Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside class="hidden lg:flex w-60 shrink-0 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between px-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-ink-active text-on-ink-active flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+            </div>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">BuildGrid</span>
+          </div>
+          <button type="button" aria-label="Collapse sidebar" class="text-light-on-surface-variant hover:text-light-on-surface p-1 rounded">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase px-gutter-md mb-1">Main Menu</span>
+            <a href="#pnl" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">P&amp;L Overview</span>
+            </a>
+            <a href="#manufacturing" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-ink-active text-on-ink-active">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">factory</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Manufacturing</span>
+            </a>
+            <a href="#construction" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">engineering</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Construction</span>
+            </a>
+            <a href="#transport" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Transport</span>
+            </a>
+            <a href="#affiliates" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">handshake</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Dealers &amp; Affiliates</span>
+            </a>
+            <a href="#close-history" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Close History</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase px-gutter-md mb-1">System</span>
+            <a href="#backups" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cloud_upload</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">B2 Backups</span>
+            </a>
+            <a href="#profiles-access" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">manage_accounts</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Profiles &amp; Access</span>
+            </a>
+            <a href="#site-yard-settings" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Site &amp; Yard Settings</span>
+            </a>
+            <a href="#settings" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-light-outline-variant">
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-ink-active text-on-ink-active">
+              <span class="material-symbols-outlined text-[12px]" aria-hidden="true">schedule</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4 days left</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            December month-close &amp; B2 snapshot due 31 Dec.
+          </p>
+          <button type="button" class="w-full py-1.5 bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Review Close</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between px-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded-full bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center font-headline text-label-md">RN</div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Rajesh Nair</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Manufacture Admin</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">unfold_more</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-light-surface border-b border-light-outline-variant px-gutter-xl flex items-center justify-between">
+        <div class="flex items-center gap-gutter-md">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Manufacturing &amp; Month-Close</h1>
+          <span data-component-id="badge-status-primary" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary-container" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Brick Yard 1 &amp; 2</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 bg-light-surface text-light-on-surface-variant border border-light-outline-variant rounded-full hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread alerts" class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-light-error"></span>
+          </button>
+          <div class="hidden sm:flex items-center gap-1 px-gutter-xs">
+            <span class="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-sm">LM</span>
+            <span class="w-8 h-8 rounded-full bg-ink-active text-on-ink-active flex items-center justify-center font-label text-label-sm">MA</span>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Add daily token" onclick="openTokenModal()" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface text-light-on-surface border border-light-outline-variant rounded-full hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-xl flex flex-col gap-section max-w-[1440px] w-full mx-auto">
+        <!-- Sub-header -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="max-w-full overflow-x-auto">
+            <div role="tablist" aria-label="Manufacturing views" class="inline-flex items-center gap-gutter-xs p-gutter-xs bg-light-surface-container rounded">
+              <button type="button" role="tab" id="tab-btn-manufacturing" aria-selected="false" aria-controls="panel-manufacturing" onclick="switchTab(&#39;manufacturing&#39;)" class="px-gutter-md py-1.5 text-light-on-surface-variant hover:text-light-on-surface rounded-sm shrink-0 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Daily Brick Tokens</span>
+              </button>
+              <button type="button" role="tab" id="tab-btn-deliveries" aria-selected="false" aria-controls="panel-deliveries" onclick="switchTab(&#39;deliveries&#39;)" class="px-gutter-md py-1.5 text-light-on-surface-variant hover:text-light-on-surface rounded-sm shrink-0 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Brick Deliveries</span>
+              </button>
+              <button type="button" role="tab" id="tab-btn-labour" aria-selected="true" aria-controls="panel-labour" onclick="switchTab(&#39;labour&#39;)" class="px-gutter-md py-1.5 bg-light-surface text-light-on-surface rounded-sm shadow-sm shrink-0 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Day-Wage Labours</span>
+              </button>
+              <button type="button" role="tab" id="tab-btn-close" aria-selected="false" aria-controls="panel-close" onclick="switchTab(&#39;close&#39;)" class="px-gutter-md py-1.5 text-light-on-surface-variant hover:text-light-on-surface rounded-sm shrink-0 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Month-Close</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-surface text-light-on-surface border border-light-outline-variant rounded hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Download .CSV</span>
+            </button>
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-primary-container text-light-on-primary-container rounded hover:bg-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock_clock</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Export .XLSX &amp; Close Month</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: Daily Brick Tokens (Manufacturing) -->
+        <div id="panel-manufacturing" role="tabpanel" aria-labelledby="tab-btn-manufacturing" hidden class="flex flex-col gap-section">
+          <section aria-label="Manufacturing metrics and pay rates" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bricks Manufactured</h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Dec 2026</span>
+                </header>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">1,42,500</p>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-success tabular-nums">↗ 8.1% vs Nov</span>
+                </div>
+              </div>
+              <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+                <button type="button" aria-expanded="true" aria-controls="mfg-brick-breakdown" onclick="toggleWrap(this)" class="w-full flex items-center justify-between text-left text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Brick Type Breakdown</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface">
+                    <span data-wrap-label data-design-text-token="label-sm" class="font-label text-label-sm">Wrap</span>
+                    <span data-wrap-icon class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_less</span>
+                  </span>
+                </button>
+                <div id="mfg-brick-breakdown" class="flex flex-col gap-1.5 pt-1">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">5.7 inch</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">42,000 pcs</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">6 inch</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">38,500 pcs</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">8 inch</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">28,000 pcs</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">9 inch</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">18,000 pcs</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Fly-ash</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">16,000 pcs</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Manufacturing Pay per Brick</h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-soft">Piece-Rate</span>
+                </header>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹6,16,250</p>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">5 brick grades</span>
+                </div>
+              </div>
+              <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+                <button type="button" aria-expanded="true" aria-controls="mfg-pay-breakdown" onclick="toggleWrap(this)" class="w-full flex items-center justify-between text-left text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Rate &amp; Total Payout</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface">
+                    <span data-wrap-label data-design-text-token="label-sm" class="font-label text-label-sm">Wrap</span>
+                    <span data-wrap-icon class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_less</span>
+                  </span>
+                </button>
+                <div id="mfg-pay-breakdown" class="flex flex-col gap-1.5 pt-1">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">5.7 inch · ₹4.5 / brick</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">₹1,89,000</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">6 inch · ₹4.5 / brick</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">₹1,73,250</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">8 inch · ₹5 / brick</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">₹1,40,000</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">9 inch · ₹5 / brick</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">₹90,000</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Fly-ash · ₹1.5 / brick</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">₹24,000</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Daily Brick Tokens Table -->
+          <section aria-label="Daily manufacturing tokens">
+            <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">December Production Tokens</h2>
+                <div class="flex items-center gap-gutter-sm">
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_list</span>
+                    <span data-design-text-token="label-md">Filter</span>
+                  </button>
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_vert</span>
+                    <span data-design-text-token="label-md">Sort</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" aria-sort="none" class="px-gutter-xl py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Token ID</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                      <th scope="col" aria-sort="descending" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Date</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_downward</span></span></th>
+                      <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Brick Type</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                      <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Brick Yard &amp; Rate</span></th>
+                      <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Quantity</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                      <th scope="col" aria-sort="descending" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Payable</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_downward</span></span></th>
+                      <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant text-right whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Cleanup Rule</span></th>
+                      <th scope="col" class="px-gutter-md py-gutter-md w-12 text-light-on-surface-variant text-right"><span class="sr-only">Actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-xl py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#MFG-4410</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">28 Dec 2026</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">6 inch Brick</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Brick Yard 1 · ₹4.5 / brick</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">12,500 pcs</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">₹56,250</span></td>
+                      <td class="px-gutter-lg py-gutter-md text-right">
+                        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container whitespace-nowrap">
+                          <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Clear on Close</span>
+                        </span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-right"><button type="button" aria-label="View, edit, or delete #MFG-4410" title="View, edit, or delete token" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></td>
+                    </tr>
+                    <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-xl py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#MFG-4409</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">27 Dec 2026</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">8 inch Brick</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Brick Yard 2 · ₹5 / brick</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">9,000 pcs</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">₹45,000</span></td>
+                      <td class="px-gutter-lg py-gutter-md text-right">
+                        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container whitespace-nowrap">
+                          <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Clear on Close</span>
+                        </span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-right"><button type="button" aria-label="View, edit, or delete #MFG-4409" title="View, edit, or delete token" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></td>
+                    </tr>
+                    <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-xl py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#MFG-4408</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">26 Dec 2026</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Fly-ash Brick</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Press Unit B · ₹1.5 / brick</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">16,000 pcs</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">₹24,000</span></td>
+                      <td class="px-gutter-lg py-gutter-md text-right">
+                        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container whitespace-nowrap">
+                          <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Clear on Close</span>
+                        </span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-right"><button type="button" aria-label="View, edit, or delete #MFG-4408" title="View, edit, or delete token" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 2: Brick Deliveries -->
+        <div id="panel-deliveries" role="tabpanel" aria-labelledby="tab-btn-deliveries" hidden class="flex flex-col gap-section">
+          <section aria-label="Brick delivery metrics and floor rates" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Project-Linked Deliveries</h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-soft">Preserved</span>
+                </header>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">64,200</p>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">6 active sites</span>
+                </div>
+              </div>
+              <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+                <button type="button" aria-expanded="true" aria-controls="del-brick-breakdown" onclick="toggleWrap(this)" class="w-full flex items-center justify-between text-left text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Delivered by Brick Type</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface">
+                    <span data-wrap-label data-design-text-token="label-sm" class="font-label text-label-sm">Wrap</span>
+                    <span data-wrap-icon class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_less</span>
+                  </span>
+                </button>
+                <div id="del-brick-breakdown" class="flex flex-col gap-1.5 pt-1">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">5.7 inch</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">21,400 pcs</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">6 inch</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">18,800 pcs</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">8 inch</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">14,500 pcs</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">9 inch</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">9,500 pcs</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bricks Deliveries Pay per Brick</h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Floor &amp; Shifting</span>
+                </header>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹1,45,320</p>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">8 rate slabs</span>
+                </div>
+              </div>
+              <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+                <button type="button" aria-expanded="true" aria-controls="del-pay-breakdown" onclick="toggleWrap(this)" class="w-full flex items-center justify-between text-left text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Floor-Wise Delivery Rates</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface">
+                    <span data-wrap-label data-design-text-token="label-sm" class="font-label text-label-sm">Wrap</span>
+                    <span data-wrap-icon class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_less</span>
+                  </span>
+                </button>
+                <div id="del-pay-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-lg gap-y-1.5 pt-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Shifting (5/6 inch)</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">₹1.6 / pc</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Shifting (8/9 inch)</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">₹2 / pc</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ground (5/6 inch)</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">₹1.6 / pc</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ground (8/9 inch)</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">₹2 / pc</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">1st Floor (5/6 inch)</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">₹2.4 / pc</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">1st Floor (8/9 inch)</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">₹3 / pc</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2nd Floor (5/6 inch)</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">₹3.2 / pc</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2nd Floor (8/9 inch)</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">₹4 / pc</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Brick Deliveries Table -->
+          <section aria-label="Brick deliveries ledger">
+            <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Project Brick Deliveries</h2>
+                <div class="flex items-center gap-gutter-sm">
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_list</span>
+                    <span data-design-text-token="label-md">Filter</span>
+                  </button>
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_vert</span>
+                    <span data-design-text-token="label-md">Sort</span>
+                  </button>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" aria-sort="none" class="px-gutter-xl py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Delivery ID</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                      <th scope="col" aria-sort="descending" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Date</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_downward</span></span></th>
+                      <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Project Site</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                      <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Brick &amp; Floor Slab</span></th>
+                      <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Quantity</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                      <th scope="col" aria-sort="descending" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Delivery Pay</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_downward</span></span></th>
+                      <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant text-right whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Cleanup Rule</span></th>
+                      <th scope="col" class="px-gutter-md py-gutter-md w-12 text-light-on-surface-variant text-right"><span class="sr-only">Actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-xl py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#DEL-318</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">28 Dec 2026</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Skyline Residency</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">6 inch · 1st Floor (₹2.4)</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">4,200 pcs</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">₹10,080</span></td>
+                      <td class="px-gutter-lg py-gutter-md text-right">
+                        <span data-component-id="badge-status-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap">
+                          <span class="w-1.5 h-1.5 rounded-full bg-light-primary-container" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Preserved</span>
+                        </span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-right"><button type="button" aria-label="View, edit, or delete #DEL-318" title="View, edit, or delete token" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></td>
+                    </tr>
+                    <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-xl py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#DEL-315</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">27 Dec 2026</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Greenfield Villas</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">8 inch · 2nd Floor (₹4)</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">3,500 pcs</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">₹14,000</span></td>
+                      <td class="px-gutter-lg py-gutter-md text-right">
+                        <span data-component-id="badge-status-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap">
+                          <span class="w-1.5 h-1.5 rounded-full bg-light-primary-container" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Preserved</span>
+                        </span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-right"><button type="button" aria-label="View, edit, or delete #DEL-315" title="View, edit, or delete token" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 3: Day-Wage Labours -->
+        <div id="panel-labour" role="tabpanel" aria-labelledby="tab-btn-labour" class="flex flex-col gap-section">
+          <section aria-label="Day-wage labour shifts and rates" class="grid grid-cols-1 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Day-Wage Labour Shifts</h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">184 shifts</span>
+                </header>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹1,14,500</p>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">₹38,400 linked</span>
+                </div>
+              </div>
+              <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+                <button type="button" aria-expanded="true" aria-controls="labour-shift-breakdown" onclick="toggleWrap(this)" class="w-full flex items-center justify-between text-left text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Shift-Wise Total</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface">
+                    <span data-wrap-label data-design-text-token="label-sm" class="font-label text-label-sm">Wrap</span>
+                    <span data-wrap-icon class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_less</span>
+                  </span>
+                </button>
+                <div id="labour-shift-breakdown" class="flex flex-col gap-1.5 pt-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Half Day (₹300)</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">45 · ₹13,500</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Full Day (₹600)</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">95 · ₹57,000</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Full Day Overtime (₹1,000)</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">44 · ₹44,000</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Day-Wage Labour Table -->
+          <section aria-label="Day-wage labour ledger">
+            <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">December Day-Wage Shift Tokens</h2>
+                <div class="flex items-center gap-gutter-sm">
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_list</span>
+                    <span data-design-text-token="label-md">Filter</span>
+                  </button>
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_vert</span>
+                    <span data-design-text-token="label-md">Sort</span>
+                  </button>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" aria-sort="none" class="px-gutter-xl py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Token ID</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                      <th scope="col" aria-sort="descending" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Date</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_downward</span></span></th>
+                      <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Shift Type</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                      <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Linked Site / Unit</span></th>
+                      <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Shifts</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                      <th scope="col" aria-sort="descending" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Total Wage</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_downward</span></span></th>
+                      <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant text-right whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Cleanup Rule</span></th>
+                      <th scope="col" class="px-gutter-md py-gutter-md w-12 text-light-on-surface-variant text-right"><span class="sr-only">Actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-xl py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#LAB-892</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">28 Dec 2026</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Full Day (₹600)</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Greenfield Villas (Active)</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">14 shifts</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">₹8,400</span></td>
+                      <td class="px-gutter-lg py-gutter-md text-right">
+                        <span data-component-id="badge-status-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap">
+                          <span class="w-1.5 h-1.5 rounded-full bg-light-primary-container" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Preserved</span>
+                        </span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-right"><button type="button" aria-label="View, edit, or delete #LAB-892" title="View, edit, or delete token" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 4: Month-Close -->
+        <div id="panel-close" role="tabpanel" aria-labelledby="tab-btn-close" hidden class="flex flex-col gap-section">
+          <section aria-label="Month-close workflow" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-lg">
+            <div class="flex items-start gap-gutter-md max-w-2xl">
+              <div class="w-10 h-10 rounded bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Atomic Month-Close &amp; Backblaze B2 Archive</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                  Exports December CSV &amp; calculated .XLSX to Backblaze B2, rolls totals into <span class="font-mono text-mono-sm text-light-on-surface">financial_snapshots</span>, and clears raw tokens in one SQL transaction while preserving project-linked deliveries and labour works.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">B2 Bucket Connected</span>
+              </span>
+            </div>
+          </section>
+
+          <section aria-label="Month-close operational tokens">
+            <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">December Operational Tokens</h2>
+                <div class="flex items-center gap-gutter-sm">
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_list</span>
+                    <span data-design-text-token="label-md">Filter</span>
+                  </button>
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_vert</span>
+                    <span data-design-text-token="label-md">Sort</span>
+                  </button>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" aria-sort="none" class="px-gutter-xl py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Token ID</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                      <th scope="col" aria-sort="descending" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Date</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_downward</span></span></th>
+                      <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Category</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                      <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Unit / Linked Project</span></th>
+                      <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Quantity</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                      <th scope="col" aria-sort="descending" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Value</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_downward</span></span></th>
+                      <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant text-right whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Cleanup Rule</span></th>
+                      <th scope="col" class="px-gutter-md py-gutter-md w-12 text-light-on-surface-variant text-right"><span class="sr-only">Actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-xl py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#MFG-4410</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">28 Dec 2026</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Brick Production</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Brick Yard 1 · 6 inch (₹4.5)</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">12,500 pcs</span></td>
+                      <td class="px-gutter-lg py-gutter-md tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">₹56,250</span></td>
+                      <td class="px-gutter-lg py-gutter-md text-right">
+                        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container whitespace-nowrap">
+                          <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Clear on Close</span>
+                        </span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-right"><button type="button" aria-label="View, edit, or delete #MFG-4410" title="View, edit, or delete token" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Token Entry Pop-up Modal -->
+  <div id="token-entry-modal" role="dialog" aria-modal="true" aria-labelledby="token-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-ink-active/40 p-gutter-lg">
+    <div class="w-full max-w-[540px] bg-light-surface border border-light-outline-variant rounded-md shadow-xl overflow-hidden">
+      <div class="flex items-start justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 id="token-modal-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">New Operational Token</h2>
+            <span data-component-id="badge-primary" data-component-type="badge" data-component-variant="primary" class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">#MFG-4411</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Log daily production, project brick delivery, or day-wage shift</p>
+        </div>
+        <button type="button" onclick="closeTokenModal()" aria-label="Close token entry modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form class="p-gutter-xl flex flex-col gap-gutter-lg" onsubmit="event.preventDefault(); closeTokenModal();">
+        <div role="tablist" aria-label="Token category" class="grid grid-cols-3 gap-1 p-1 rounded bg-light-surface-container border border-light-outline-variant">
+          <button type="button" role="tab" aria-selected="true" data-token-cat="production" onclick="selectTokenCategory(&#39;production&#39;)" class="h-9 px-2 rounded bg-light-surface text-light-on-surface shadow-sm font-label text-label-md transition-colors duration-state-change whitespace-nowrap">Brick Production</button>
+          <button type="button" role="tab" aria-selected="false" data-token-cat="delivery" onclick="selectTokenCategory(&#39;delivery&#39;)" class="h-9 px-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change whitespace-nowrap">Brick Delivery</button>
+          <button type="button" role="tab" aria-selected="false" data-token-cat="labour" onclick="selectTokenCategory(&#39;labour&#39;)" class="h-9 px-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change whitespace-nowrap">Day-Wage Shift</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Token Date</span>
+            <input id="modal-token-date" type="date" value="2026-12-28" class="h-10 px-3 bg-light-surface border border-light-outline-variant rounded font-body text-body-md text-light-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Brick Yard / Linked Project</span>
+            <select id="modal-token-unit" class="h-10 px-3 bg-light-surface border border-light-outline-variant rounded font-body text-body-md text-light-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+              <option>Brick Yard 1</option>
+              <option>Brick Yard 2</option>
+              <option>Fly-ash Plant</option>
+              <option>Skyline Towers</option>
+              <option>Apex Logistics Hub</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Brick Grade / Shift Rate</span>
+            <select id="modal-token-rate" onchange="recalcPayable()" class="h-10 px-3 bg-light-surface border border-light-outline-variant rounded font-body text-body-md text-light-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+              <option value="4.5">6 inch Brick · ₹4.5 / brick</option>
+              <option value="4.5">5.7 inch Brick · ₹4.5 / brick</option>
+              <option value="5">8 inch Brick · ₹5 / brick</option>
+              <option value="5">9 inch Brick · ₹5 / brick</option>
+              <option value="1.5">Fly-ash · ₹1.5 / brick</option>
+              <option value="2.4">1st Floor (5/6 inch) · ₹2.4 / brick</option>
+              <option value="3">1st Floor (8/9 inch) · ₹3 / brick</option>
+              <option value="600">Full Day Shift · ₹600 / shift</option>
+              <option value="1000">Full Day Overtime · ₹1,000 / shift</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Quantity (Bricks / Shifts)</span>
+            <input id="modal-token-qty" type="number" min="1" value="12500" oninput="recalcPayable()" class="h-10 px-3 bg-light-surface border border-light-outline-variant rounded font-body text-body-md text-light-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Calculated Payable</span>
+            <span id="modal-token-payable" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">₹56,250</span>
+          </div>
+          <span id="modal-cleanup-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Clear on Close</span>
+          </span>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Supervisor Note</span>
+          <input type="text" placeholder="Optional batch, floor, or crew reference" class="h-10 px-3 bg-light-surface border border-light-outline-variant rounded font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+        </label>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-2 border-t border-light-outline-variant">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="closeTokenModal()" class="inline-flex items-center justify-center h-9 px-gutter-lg bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap">Cancel</button>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center gap-1.5 h-9 px-gutter-lg bg-light-primary text-light-on-primary rounded font-label text-label-md whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+            <span>Save Token</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function toggleWrap(btn) {
+      const targetId = btn.getAttribute('aria-controls');
+      const panel = document.getElementById(targetId);
+      if (!panel) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      const nextExpanded = !expanded;
+      btn.setAttribute('aria-expanded', String(nextExpanded));
+      panel.hidden = !nextExpanded;
+      const label = btn.querySelector('[data-wrap-label]');
+      const icon = btn.querySelector('[data-wrap-icon]');
+      if (label) label.textContent = nextExpanded ? 'Wrap' : 'Unwrap';
+      if (icon) icon.textContent = nextExpanded ? 'expand_less' : 'expand_more';
+    }
+
+    function switchTab(tabKey) {
+      const tabs = ['manufacturing', 'deliveries', 'labour', 'close'];
+      tabs.forEach((key) => {
+        const btn = document.getElementById(`tab-btn-${key}`);
+        const panel = document.getElementById(`panel-${key}`);
+        const isActive = key === tabKey;
+        if (btn) {
+          btn.setAttribute('aria-selected', String(isActive));
+          btn.classList.toggle('bg-light-surface', isActive);
+          btn.classList.toggle('text-light-on-surface', isActive);
+          btn.classList.toggle('shadow-sm', isActive);
+          btn.classList.toggle('text-light-on-surface-variant', !isActive);
+        }
+        if (panel) {
+          panel.hidden = !isActive;
+        }
+      });
+    }
+
+    function openTokenModal() {
+      const modal = document.getElementById('token-entry-modal');
+      if (modal) modal.hidden = false;
+    }
+
+    function closeTokenModal() {
+      const modal = document.getElementById('token-entry-modal');
+      if (modal) modal.hidden = true;
+    }
+
+    function selectTokenCategory(cat) {
+      document.querySelectorAll('[data-token-cat]').forEach((btn) => {
+        const active = btn.getAttribute('data-token-cat') === cat;
+        btn.setAttribute('aria-selected', String(active));
+        btn.classList.toggle('bg-light-surface', active);
+        btn.classList.toggle('text-light-on-surface', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('text-light-on-surface-variant', !active);
+      });
+      const badge = document.getElementById('modal-cleanup-badge');
+      if (badge) {
+        if (cat === 'delivery') {
+          badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap';
+          badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Preserved</span>';
+        } else {
+          badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container whitespace-nowrap';
+          badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Clear on Close</span>';
+        }
+      }
+    }
+
+    function recalcPayable() {
+      const rateEl = document.getElementById('modal-token-rate');
+      const qtyEl = document.getElementById('modal-token-qty');
+      const outEl = document.getElementById('modal-token-payable');
+      if (!rateEl || !qtyEl || !outEl) return;
+      const rate = parseFloat(rateEl.value) || 0;
+      const qty = parseFloat(qtyEl.value) || 0;
+      const total = Math.round(rate * qty);
+      outEl.textContent = '₹' + total.toLocaleString('en-IN');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Construction Client Portal (Mobile PWA) — BuildGrid ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'ink-active': '#14161D',
+        'on-ink-active': '#FFFFFF',
+        'light-primary': '#003BC3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2454E8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-soft': '#EEF2FF',
+        'light-on-primary-soft': '#1B4EE3',
+        'light-secondary': '#4B5B9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0E7FF',
+        'light-on-secondary-container': '#1E293B',
+        'light-tertiary': '#892B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F8FC',
+        'light-on-background': '#14161D',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#14161D',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FC',
+        'light-surface-container': '#F1F3F9',
+        'light-surface-container-high': '#E8EBF2',
+        'light-surface-container-highest': '#E0E3EC',
+        'light-on-surface-variant': '#525866',
+        'light-outline': '#747687',
+        'light-outline-variant': '#E5E7EB',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#2454E8',
+        'dark-on-primary-container': '#DADFFF',
+        'dark-primary-soft': '#1E293B',
+        'dark-on-primary-soft': '#B7C4FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1B2B68',
+        'dark-secondary-container': '#354583',
+        'dark-on-secondary-container': '#A6B5FB',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1EE',
+        'dark-surface': '#191B24',
+        'dark-on-surface': '#E2E1EE',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1E1F28',
+        'dark-surface-container-high': '#282933',
+        'dark-surface-container-highest': '#33343E',
+        'dark-on-surface-variant': '#C4C5D8',
+        'dark-outline': '#8E90A1',
+        'dark-outline-variant': '#2E3039',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Hubot Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-light-background max-w-md mx-auto relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="sticky top-0 z-20 h-16 bg-light-background/95 backdrop-blur px-gutter-lg flex items-center justify-between gap-gutter-sm">
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface truncate min-w-0">Skyline Residency</h1>
+      <button data-component-id="button-period-pill" data-component-type="button" data-component-variant="pill" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface shrink-0">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">This month</span>
+        <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">calendar_today</span>
+      </button>
+    </header>
+
+    <main class="flex-1 px-gutter-lg pt-gutter-xs pb-24 flex flex-col gap-gutter-lg">
+      <!-- Dark Charcoal Hero Card -->
+      <article data-component-id="card-dark-hero" data-component-type="card" data-component-variant="elevated" class="bg-ink-active text-on-ink-active rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-ink-active">Approved Bricks Laid</span>
+          <span class="material-symbols-outlined text-[18px] text-on-ink-active/70" aria-hidden="true">apartment</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <p data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-ink-active tabular-nums">84,200</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-ink-active/80 tabular-nums">68% done</span>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink-active/60 tabular-nums">88,400 bricks delivered · ₹11.42L spend</span>
+      </article>
+
+      <!-- Export Report Action Card -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-11 h-11 rounded-md bg-light-primary-soft flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-light-on-primary-soft" aria-hidden="true">picture_as_pdf</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Project Report</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Approved tokens &amp; deliveries</p>
+          </div>
+        </div>
+        <button type="button" class="px-gutter-md py-1.5 bg-light-primary-container text-light-on-primary-container rounded-md font-label text-label-sm shrink-0">
+          <span data-design-text-token="label-sm">Download</span>
+        </button>
+      </article>
+
+      <!-- Approved Floor Tokens List -->
+      <section aria-label="Approved floor tokens" class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Approved Floor Tokens</h2>
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">more_horiz</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-success-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-on-success-container" aria-hidden="true">verified</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Floor 2 · East Wing</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">#BT-9014 · 6,400 bricks · #DEL-309</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+          <div class="w-11 h-11 rounded-md bg-success-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-on-success-container" aria-hidden="true">verified</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Floor 2 · West Wing</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">#BT-9008 · 5,800 bricks · #DEL-304</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed 5-Tab Mobile Bottom Navigation -->
+    <nav data-component-id="nav-bottom-mobile" data-component-type="tabs" data-component-variant="bottom-nav" aria-label="Mobile navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto h-16 bg-light-surface border-t border-light-outline-variant px-gutter-sm flex items-center justify-around z-20">
+      <a href="#pnl" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">P&amp;L</span>
+      </a>
+      <a href="#mfg" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">factory</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mfg</span>
+      </a>
+      <a href="#sites" aria-current="page" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded bg-light-primary-soft text-light-on-primary-soft">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">engineering</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Sites</span>
+      </a>
+      <a href="#transport" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Transport</span>
+      </a>
+      <a href="#profile" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

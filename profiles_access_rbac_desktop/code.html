@@ -1,0 +1,1033 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profiles &amp; Access (RBAC) — BuildGrid ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'ink-active': '#14161D',
+        'on-ink-active': '#FFFFFF',
+        'light-primary': '#003BC3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2454E8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-soft': '#EEF2FF',
+        'light-on-primary-soft': '#1B4EE3',
+        'light-secondary': '#4B5B9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0E7FF',
+        'light-on-secondary-container': '#1E293B',
+        'light-tertiary': '#892B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F8FC',
+        'light-on-background': '#14161D',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#14161D',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FC',
+        'light-surface-container': '#F1F3F9',
+        'light-surface-container-high': '#E8EBF2',
+        'light-surface-container-highest': '#E0E3EC',
+        'light-on-surface-variant': '#525866',
+        'light-outline': '#747687',
+        'light-outline-variant': '#E5E7EB',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#2454E8',
+        'dark-on-primary-container': '#DADFFF',
+        'dark-primary-soft': '#1E293B',
+        'dark-on-primary-soft': '#B7C4FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1B2B68',
+        'dark-secondary-container': '#354583',
+        'dark-on-secondary-container': '#A6B5FB',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1EE',
+        'dark-surface': '#191B24',
+        'dark-on-surface': '#E2E1EE',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1E1F28',
+        'dark-surface-container-high': '#282933',
+        'dark-surface-container-highest': '#33343E',
+        'dark-on-surface-variant': '#C4C5D8',
+        'dark-outline': '#8E90A1',
+        'dark-outline-variant': '#2E3039',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Hubot Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside class="hidden lg:flex w-60 shrink-0 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between px-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-ink-active text-on-ink-active flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+            </div>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">BuildGrid</span>
+          </div>
+          <button type="button" aria-label="Collapse sidebar" class="text-light-on-surface-variant hover:text-light-on-surface p-1 rounded">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase px-gutter-md mb-1">Main Menu</span>
+            <a href="#pnl" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">P&amp;L Overview</span>
+            </a>
+            <a href="#manufacturing" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">factory</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Manufacturing</span>
+            </a>
+            <a href="#construction" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">engineering</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Construction</span>
+            </a>
+            <a href="#transport" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Transport</span>
+            </a>
+            <a href="#affiliates" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">handshake</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Dealers &amp; Affiliates</span>
+            </a>
+            <a href="#close-history" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Close History</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase px-gutter-md mb-1">System</span>
+            <a href="#backups" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cloud_upload</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">B2 Backups</span>
+            </a>
+            <a href="#profiles-access" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-ink-active text-on-ink-active">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">manage_accounts</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Profiles &amp; Access</span>
+            </a>
+            <a href="#site-yard-settings" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Site &amp; Yard Settings</span>
+            </a>
+            <a href="#settings" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-light-outline-variant">
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-ink-active text-on-ink-active">
+              <span class="material-symbols-outlined text-[12px]" aria-hidden="true">schedule</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4 days left</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            December month-close &amp; B2 snapshot due 31 Dec.
+          </p>
+          <button type="button" class="w-full py-1.5 bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Review Close</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between px-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded-full bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center font-headline text-label-md">SA</div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Suresh Anand</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Super Admin</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">unfold_more</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-light-surface border-b border-light-outline-variant px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Profiles &amp; Access (RBAC)</h1>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">60 Accounts · Portal &amp; RBAC Synced</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-gutter-sm h-9 px-gutter-md bg-light-surface text-light-on-surface border border-light-outline-variant rounded whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Export Audit &amp; Directory</span>
+          </button>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-lg bg-light-primary-container text-light-on-primary-container rounded hover:bg-light-primary transition-colors duration-state-change whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Add Profile / User</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-xl flex flex-col gap-section max-w-[1440px] w-full mx-auto">
+
+        <!-- One-Click Profile Impersonation Banner (Hidden until triggered) -->
+        <div id="impersonation-banner" hidden class="bg-ink-active text-on-ink-active rounded-md px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Logged in as <strong id="impersonation-target" class="font-headline"></strong></span>
+          </div>
+          <button type="button" onclick="exitImpersonation()" class="inline-flex items-center gap-1.5 h-8 px-gutter-md bg-light-surface text-ink-active rounded font-label text-label-sm hover:opacity-95 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">logout</span>
+            <span>Return to Super Admin</span>
+          </button>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="max-w-full overflow-x-auto">
+            <div role="tablist" aria-label="Profile and RBAC categories" class="inline-flex items-center gap-gutter-xs p-gutter-xs bg-light-surface-container rounded">
+              <button type="button" role="tab" id="tab-all" aria-selected="true" onclick="filterProfileType(&#39;all&#39;)" class="px-gutter-md py-1.5 bg-light-surface text-light-on-surface rounded-sm shadow-sm shrink-0 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">All (60)</span>
+              </button>
+              <button type="button" role="tab" id="tab-admins" aria-selected="false" onclick="filterProfileType(&#39;admins&#39;)" class="px-gutter-md py-1.5 text-light-on-surface-variant hover:text-light-on-surface rounded-sm shrink-0 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">ERP Admins</span>
+              </button>
+              <button type="button" role="tab" id="tab-labours" aria-selected="false" onclick="filterProfileType(&#39;labours&#39;)" class="px-gutter-md py-1.5 text-light-on-surface-variant hover:text-light-on-surface rounded-sm shrink-0 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Labours</span>
+              </button>
+              <button type="button" role="tab" id="tab-drivers" aria-selected="false" onclick="filterProfileType(&#39;drivers&#39;)" class="px-gutter-md py-1.5 text-light-on-surface-variant hover:text-light-on-surface rounded-sm shrink-0 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Drivers</span>
+              </button>
+              <button type="button" role="tab" id="tab-masons" aria-selected="false" onclick="filterProfileType(&#39;masons&#39;)" class="px-gutter-md py-1.5 text-light-on-surface-variant hover:text-light-on-surface rounded-sm shrink-0 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Masons</span>
+              </button>
+              <button type="button" role="tab" id="tab-clients" aria-selected="false" onclick="filterProfileType(&#39;clients&#39;)" class="px-gutter-md py-1.5 text-light-on-surface-variant hover:text-light-on-surface rounded-sm shrink-0 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Clients</span>
+              </button>
+              <button type="button" role="tab" id="tab-granite" aria-selected="false" onclick="filterProfileType(&#39;granite&#39;)" class="px-gutter-md py-1.5 text-light-on-surface-variant hover:text-light-on-surface rounded-sm shrink-0 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Granite Factory</span>
+              </button>
+              <button type="button" role="tab" id="tab-roles" aria-selected="false" onclick="filterProfileType(&#39;roles&#39;)" class="px-gutter-md py-1.5 text-light-on-surface-variant hover:text-light-on-surface rounded-sm shrink-0 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Role Matrix (12)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unified Bento Summary Row -->
+        <section aria-label="Unified profiles and RBAC summary" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Dark Hero Card -->
+          <article data-component-id="card-dark-hero" data-component-type="card" data-component-variant="elevated" class="h-full bg-ink-active text-on-ink-active rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-ink-active">Active Portal Accounts</span>
+              <span class="material-symbols-outlined text-[18px] text-on-ink-active/70" aria-hidden="true">group</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <p data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-ink-active tabular-nums">60</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-ink-active/80 tabular-nums">14 Admin · 46 Field &amp; B2B</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink-active/60 tabular-nums">Every profile has scoped portal login · 0 locked</span>
+          </article>
+
+          <!-- Blue Split-Ratio Card -->
+          <article data-component-id="card-blue-split" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-primary-container text-light-on-primary-container rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary-container">Role &amp; Portal Split</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-primary-container/90" aria-hidden="true">security</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <p data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-primary-container tabular-nums">12 Roles</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container tabular-nums">Scoped RBAC</span>
+            </div>
+            <div class="h-9 rounded-md overflow-hidden flex border border-light-on-primary-container/20">
+              <div class="w-[77%] bg-light-surface text-ink-active flex items-center px-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">77% Field &amp; B2B</span>
+              </div>
+              <div class="w-[23%] bg-ink-active text-on-ink-active flex items-center px-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">23% Admin</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Elevated KPI Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">KYC &amp; Portal Sync</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning truncate">4 Pending</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-md">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">56 / 60</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Aadhaar, DL, GSTIN &amp; Auth</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- 0. ERP Admins & Staff Profiles -->
+        <section data-profile-section="admins" aria-label="ERP admins and staff profiles">
+          <div class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">ERP Admins &amp; Staff</h2>
+                <span data-component-id="badge-status-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">14 Active</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_list</span>
+                  <span data-design-text-token="label-md">Filter</span>
+                </button>
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_vert</span>
+                  <span data-design-text-token="label-md">Sort</span>
+                </button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Profile ID</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="ascending" class="px-gutter-md py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Name &amp; Phone</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_upward</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-md py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Role Key</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-md py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Vertical Scope</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-md py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Last Active</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-md text-light-on-surface-variant text-right whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Status</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-md text-light-on-surface-variant text-right"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#PRF-ADM-001</span></td>
+                    <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Rajesh Nair</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 98450 11200</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-soft bg-light-primary-soft px-2 py-0.5 rounded">admin</span></td>
+                    <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">All 4 Verticals, B2 &amp; RBAC</span></td>
+                    <td class="px-gutter-md py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Just now</span></td>
+                    <td class="px-gutter-md py-gutter-md text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Portal Active</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-1.5"><button type="button" onclick="loginAsProfile(&#39;#PRF-ADM-001&#39;, &#39;Rajesh Nair&#39;)" title="Login as Rajesh Nair" class="inline-flex items-center gap-1 h-7 px-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-soft hover:text-light-on-primary-soft hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">login</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Login as</span></button><button type="button" aria-label="View, edit, or delete #PRF-ADM-001" title="View, edit, or delete profile" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></div></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#PRF-ADM-002</span></td>
+                    <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Deepak Rao</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 98452 33910</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-soft bg-light-primary-soft px-2 py-0.5 rounded">dealers_affiliates_admin</span></td>
+                    <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Orders, Pricing &amp; Commissions</span></td>
+                    <td class="px-gutter-md py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">12m ago</span></td>
+                    <td class="px-gutter-md py-gutter-md text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Portal Active</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-1.5"><button type="button" onclick="loginAsProfile(&#39;#PRF-ADM-002&#39;, &#39;Deepak Rao&#39;)" title="Login as Deepak Rao" class="inline-flex items-center gap-1 h-7 px-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-soft hover:text-light-on-primary-soft hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">login</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Login as</span></button><button type="button" aria-label="View, edit, or delete #PRF-ADM-002" title="View, edit, or delete profile" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1. Labours Profiles -->
+        <section data-profile-section="labours" aria-label="Labours profiles">
+          <div class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Labours</h2>
+                <span data-component-id="badge-status-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">18 Active</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_list</span>
+                  <span data-design-text-token="label-md">Filter</span>
+                </button>
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_vert</span>
+                  <span data-design-text-token="label-md">Sort</span>
+                </button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" aria-sort="none" class="px-gutter-xl py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Profile ID</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="ascending" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Name &amp; Phone</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_upward</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Shift Wage Tier</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Assigned Unit</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Joined Date</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant text-right whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Status</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-md w-12 text-light-on-surface-variant text-right"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#PRF-LBR-101</span></td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Ramesh Kumar</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 98451 22310</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Full Day · ₹600/shift</span></td>
+                    <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Brick Yard A · Wrap</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">14 Mar 2025</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">KYC Verified</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-1.5"><button type="button" onclick="loginAsProfile(&#39;#PRF-LBR-101&#39;, &#39;Ramesh Kumar&#39;)" title="Login as Ramesh Kumar" class="inline-flex items-center gap-1 h-7 px-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-soft hover:text-light-on-primary-soft hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">login</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Login as</span></button><button type="button" aria-label="View, edit, or delete #PRF-LBR-101" title="View, edit, or delete profile" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></div></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#PRF-LBR-102</span></td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Suresh Gowda</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 97312 44890</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Overtime · ₹1,000/shift</span></td>
+                    <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Brick Yard B · Unwrap</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">02 Aug 2025</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">KYC Verified</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-1.5"><button type="button" onclick="loginAsProfile(&#39;#PRF-LBR-102&#39;, &#39;Suresh Gowda&#39;)" title="Login as Suresh Gowda" class="inline-flex items-center gap-1 h-7 px-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-soft hover:text-light-on-primary-soft hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">login</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Login as</span></button><button type="button" aria-label="View, edit, or delete #PRF-LBR-102" title="View, edit, or delete profile" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></div></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#PRF-LBR-103</span></td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Manju Nath</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 99004 51208</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Half Day · ₹300/shift</span></td>
+                    <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Fly-Ash Line · Wrap</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">18 Nov 2026</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Pending Bank</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-1.5"><button type="button" onclick="loginAsProfile(&#39;#PRF-LBR-103&#39;, &#39;Manju Nath&#39;)" title="Login as Manju Nath" class="inline-flex items-center gap-1 h-7 px-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-soft hover:text-light-on-primary-soft hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">login</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Login as</span></button><button type="button" aria-label="View, edit, or delete #PRF-LBR-103" title="View, edit, or delete profile" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Drivers Profiles -->
+        <section data-profile-section="drivers" aria-label="Drivers profiles">
+          <div class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Drivers</h2>
+                <span data-component-id="badge-status-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">9 Fleet Drivers</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_list</span>
+                  <span data-design-text-token="label-md">Filter</span>
+                </button>
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_vert</span>
+                  <span data-design-text-token="label-md">Sort</span>
+                </button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" aria-sort="none" class="px-gutter-xl py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Profile ID</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="ascending" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Driver &amp; Phone</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_upward</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Vehicle Type &amp; Reg.</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Dual Pay (Shift + Load)</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Joined Date</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant text-right whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Status</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-md w-12 text-light-on-surface-variant text-right"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#PRF-DRV-201</span></td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Kiran Reddy</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 98801 33421</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Tipper Truck · KA-01-HG-4412</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">₹600/₹350 + ₹250/load</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">09 Jan 2025</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">On Route</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-1.5"><button type="button" onclick="loginAsProfile(&#39;#PRF-DRV-201&#39;, &#39;Kiran Reddy&#39;)" title="Login as Kiran Reddy" class="inline-flex items-center gap-1 h-7 px-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-soft hover:text-light-on-primary-soft hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">login</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Login as</span></button><button type="button" aria-label="View, edit, or delete #PRF-DRV-201" title="View, edit, or delete profile" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></div></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#PRF-DRV-202</span></td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Mahesh Gowda</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 96115 77019</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Tractor · KA-01-TR-2204</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">₹600/₹350 + ₹150/load</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">21 Jun 2025</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-status-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-light-primary-container" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Available</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-1.5"><button type="button" onclick="loginAsProfile(&#39;#PRF-DRV-202&#39;, &#39;Mahesh Gowda&#39;)" title="Login as Mahesh Gowda" class="inline-flex items-center gap-1 h-7 px-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-soft hover:text-light-on-primary-soft hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">login</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Login as</span></button><button type="button" aria-label="View, edit, or delete #PRF-DRV-202" title="View, edit, or delete profile" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></div></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#PRF-DRV-203</span></td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Suresh Yadav</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 97402 88512</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">JCB · KA-01-JC-0918</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">₹1,200/₹600 + ₹500/truck</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">10 Sep 2025</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Loading</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-1.5"><button type="button" onclick="loginAsProfile(&#39;#PRF-DRV-203&#39;, &#39;Suresh Yadav&#39;)" title="Login as Suresh Yadav" class="inline-flex items-center gap-1 h-7 px-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-soft hover:text-light-on-primary-soft hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">login</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Login as</span></button><button type="button" aria-label="View, edit, or delete #PRF-DRV-203" title="View, edit, or delete profile" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Masons Profiles -->
+        <section data-profile-section="masons" aria-label="Masons profiles">
+          <div class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Masons</h2>
+                <span data-component-id="badge-status-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">11 Active</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_list</span>
+                  <span data-design-text-token="label-md">Filter</span>
+                </button>
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_vert</span>
+                  <span data-design-text-token="label-md">Sort</span>
+                </button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" aria-sort="none" class="px-gutter-xl py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Profile ID</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="ascending" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Mason &amp; Phone</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_upward</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Specialty &amp; Rate</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Assigned Site</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Joined Date</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant text-right whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Status</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-md w-12 text-light-on-surface-variant text-right"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#PRF-MSN-301</span></td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Venkatesh Rao</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 98440 61902</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">5.7&#34; &amp; 6&#34; Laying · ₹4.5/brick</span></td>
+                    <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Horizon Enclave</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">12 Feb 2025</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-1.5"><button type="button" onclick="loginAsProfile(&#39;#PRF-MSN-301&#39;, &#39;Venkatesh Rao&#39;)" title="Login as Venkatesh Rao" class="inline-flex items-center gap-1 h-7 px-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-soft hover:text-light-on-primary-soft hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">login</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Login as</span></button><button type="button" aria-label="View, edit, or delete #PRF-MSN-301" title="View, edit, or delete profile" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></div></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#PRF-MSN-302</span></td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Basavaraj Patil</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 94482 10374</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">8&#34; &amp; 9&#34; Laying · ₹5.0/brick</span></td>
+                    <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Oakridge Phase 1</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">04 Oct 2025</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-1.5"><button type="button" onclick="loginAsProfile(&#39;#PRF-MSN-302&#39;, &#39;Basavaraj Patil&#39;)" title="Login as Basavaraj Patil" class="inline-flex items-center gap-1 h-7 px-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-soft hover:text-light-on-primary-soft hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">login</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Login as</span></button><button type="button" aria-label="View, edit, or delete #PRF-MSN-302" title="View, edit, or delete profile" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Clients Profiles -->
+        <section data-profile-section="clients" aria-label="Clients profiles">
+          <div class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Clients</h2>
+                <span data-component-id="badge-status-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">5 Active Accounts</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_list</span>
+                  <span data-design-text-token="label-md">Filter</span>
+                </button>
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_vert</span>
+                  <span data-design-text-token="label-md">Sort</span>
+                </button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" aria-sort="none" class="px-gutter-xl py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Profile ID</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="ascending" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Client &amp; Contact</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_upward</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Active Project</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Contract Value</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Onboarded Date</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant text-right whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Status</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-md w-12 text-light-on-surface-variant text-right"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#PRF-CLN-401</span></td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Arjun Mehta</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 98450 88120</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Skyline Residency</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">₹42,50,000</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">18 Apr 2026</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Portal Active</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-1.5"><button type="button" onclick="loginAsProfile(&#39;#PRF-CLN-401&#39;, &#39;Arjun Mehta&#39;)" title="Login as Arjun Mehta" class="inline-flex items-center gap-1 h-7 px-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-soft hover:text-light-on-primary-soft hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">login</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Login as</span></button><button type="button" aria-label="View, edit, or delete #PRF-CLN-401" title="View, edit, or delete profile" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></div></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#PRF-CLN-402</span></td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Neha Deshmukh</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 99802 14560</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Horizon Enclave</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">₹31,80,000</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">05 Jul 2026</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Portal Active</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-1.5"><button type="button" onclick="loginAsProfile(&#39;#PRF-CLN-402&#39;, &#39;Neha Deshmukh&#39;)" title="Login as Neha Deshmukh" class="inline-flex items-center gap-1 h-7 px-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-soft hover:text-light-on-primary-soft hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">login</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Login as</span></button><button type="button" aria-label="View, edit, or delete #PRF-CLN-402" title="View, edit, or delete profile" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Granite Factory Profiles -->
+        <section data-profile-section="granite" aria-label="Granite factory profiles">
+          <div class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Granite Factory</h2>
+                <span data-component-id="badge-status-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">3 B2B Partners</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_list</span>
+                  <span data-design-text-token="label-md">Filter</span>
+                </button>
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_vert</span>
+                  <span data-design-text-token="label-md">Sort</span>
+                </button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" aria-sort="none" class="px-gutter-xl py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Profile ID</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="ascending" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Factory &amp; Contact</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_upward</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">GSTIN &amp; Location</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Slurry Rate &amp; Volume</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Onboarded Date</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant text-right whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Status</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-md w-12 text-light-on-surface-variant text-right"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#PRF-GRN-501</span></td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Deccan Granite Works</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 80412 90340</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">29AABCD1234E1Z5 · Jigani</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">₹420/T · 142 T/mo</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">11 Jan 2025</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-status-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-light-primary-container" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">B2B Scoped</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-1.5"><button type="button" onclick="loginAsProfile(&#39;#PRF-GRN-501&#39;, &#39;Deccan Granite Works&#39;)" title="Login as Deccan Granite Works" class="inline-flex items-center gap-1 h-7 px-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-soft hover:text-light-on-primary-soft hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">login</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Login as</span></button><button type="button" aria-label="View, edit, or delete #PRF-GRN-501" title="View, edit, or delete profile" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></div></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#PRF-GRN-502</span></td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Kaveri Stone &amp; Slabs</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 80422 77815</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">29AAECK8821B1Z2 · Hosur Rd</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">₹410/T · 98 T/mo</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">27 May 2025</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-status-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-light-primary-container" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">B2B Scoped</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-1.5"><button type="button" onclick="loginAsProfile(&#39;#PRF-GRN-502&#39;, &#39;Kaveri Stone &amp; Slabs&#39;)" title="Login as Kaveri Stone &amp; Slabs" class="inline-flex items-center gap-1 h-7 px-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-soft hover:text-light-on-primary-soft hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">login</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Login as</span></button><button type="button" aria-label="View, edit, or delete #PRF-GRN-502" title="View, edit, or delete profile" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Role Matrix (12 RBAC Roles) -->
+        <section data-profile-section="roles" aria-label="RBAC role definitions and portal scopes">
+          <div class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Role Matrix &amp; Portal Scopes</h2>
+                <span data-component-id="badge-status-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">12 Roles</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_list</span>
+                  <span data-design-text-token="label-md">Filter</span>
+                </button>
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_vert</span>
+                  <span data-design-text-token="label-md">Sort</span>
+                </button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" aria-sort="ascending" class="px-gutter-xl py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Role Key</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_upward</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Portal Surface</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Vertical &amp; Action Scope</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Assigned Accounts</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant text-right whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Policy</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-md w-12 text-light-on-surface-variant text-right"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-soft bg-light-primary-soft px-2 py-0.5 rounded">admin</span></td>
+                    <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">ERP Desktop &amp; PWA</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Full read/write across all 4 verticals, Close, B2 &amp; RBAC</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">4 Admins</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Enforced</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right"><button type="button" aria-label="Edit role admin" title="Edit role permissions" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">labour_portal</span></td>
+                    <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Field Worker PWA</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Own shift attendance, token slips &amp; wage ledger (read-only)</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">18 Labours</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Scoped</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right"><button type="button" aria-label="Edit role labour_portal" title="Edit role permissions" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">driver_portal</span></td>
+                    <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Driver Trip PWA</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Assigned vehicle loads, POD photo upload &amp; trip settlements</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">9 Drivers</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Scoped</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right"><button type="button" aria-label="Edit role driver_portal" title="Edit role permissions" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">mason_portal</span></td>
+                    <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Mason Site PWA</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Assigned site milestones, brick laying logs &amp; payout ledger</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">11 Masons</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Scoped</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right"><button type="button" aria-label="Edit role mason_portal" title="Edit role permissions" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">client_portal</span></td>
+                    <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Client Portal</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Own construction project progress, approvals &amp; milestone invoices</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">5 Clients</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-status-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-light-primary-container" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Isolated</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right"><button type="button" aria-label="Edit role client_portal" title="Edit role permissions" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">granite_b2b_portal</span></td>
+                    <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Granite Factory B2B</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Slurry dispatch requests, tonnage logs &amp; B2B settlement statements</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">3 Factories</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-status-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-light-primary-container" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Isolated</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right"><button type="button" aria-label="Edit role granite_b2b_portal" title="Edit role permissions" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function filterProfileType(type) {
+      const keys = ['all', 'admins', 'labours', 'drivers', 'masons', 'clients', 'granite', 'roles'];
+      keys.forEach((key) => {
+        const btn = document.getElementById(`tab-${key}`);
+        const isActive = key === type;
+        if (btn) {
+          btn.setAttribute('aria-selected', String(isActive));
+          btn.classList.toggle('bg-light-surface', isActive);
+          btn.classList.toggle('text-light-on-surface', isActive);
+          btn.classList.toggle('shadow-sm', isActive);
+          btn.classList.toggle('text-light-on-surface-variant', !isActive);
+        }
+      });
+      document.querySelectorAll('[data-profile-section]').forEach((sec) => {
+        const secKey = sec.getAttribute('data-profile-section');
+        sec.hidden = type !== 'all' && secKey !== type;
+      });
+    }
+
+    function loginAsProfile(profileId, name) {
+      const banner = document.getElementById('impersonation-banner');
+      const target = document.getElementById('impersonation-target');
+      if (banner && target) {
+        target.textContent = name + ' (' + profileId + ')';
+        banner.hidden = false;
+        banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function exitImpersonation() {
+      const banner = document.getElementById('impersonation-banner');
+      if (banner) banner.hidden = true;
+    }
+  </script>
+
+
+</body></html>

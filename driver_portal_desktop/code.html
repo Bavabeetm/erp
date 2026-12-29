@@ -1,0 +1,540 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Portal (Desktop) — BuildGrid ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'ink-active': '#14161D',
+        'on-ink-active': '#FFFFFF',
+        'light-primary': '#003BC3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2454E8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-soft': '#EEF2FF',
+        'light-on-primary-soft': '#1B4EE3',
+        'light-secondary': '#4B5B9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0E7FF',
+        'light-on-secondary-container': '#1E293B',
+        'light-tertiary': '#892B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F8FC',
+        'light-on-background': '#14161D',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#14161D',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FC',
+        'light-surface-container': '#F1F3F9',
+        'light-surface-container-high': '#E8EBF2',
+        'light-surface-container-highest': '#E0E3EC',
+        'light-on-surface-variant': '#525866',
+        'light-outline': '#747687',
+        'light-outline-variant': '#E5E7EB',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#2454E8',
+        'dark-on-primary-container': '#DADFFF',
+        'dark-primary-soft': '#1E293B',
+        'dark-on-primary-soft': '#B7C4FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1B2B68',
+        'dark-secondary-container': '#354583',
+        'dark-on-secondary-container': '#A6B5FB',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1EE',
+        'dark-surface': '#191B24',
+        'dark-on-surface': '#E2E1EE',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1E1F28',
+        'dark-surface-container-high': '#282933',
+        'dark-surface-container-highest': '#33343E',
+        'dark-on-surface-variant': '#C4C5D8',
+        'dark-outline': '#8E90A1',
+        'dark-outline-variant': '#2E3039',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Hubot Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar (Scoped to Driver Role) -->
+    <aside class="hidden lg:flex w-60 shrink-0 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between px-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-ink-active text-on-ink-active flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+            </div>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">BuildGrid</span>
+          </div>
+        </div>
+
+        <nav aria-label="Driver portal navigation" class="flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase px-gutter-md mb-1">Driver Portal</span>
+            <a href="#active-work" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-ink-active text-on-ink-active">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Active Work</span>
+            </a>
+            <a href="#vehicle-rate" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">speed</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Vehicle &amp; Rates</span>
+            </a>
+            <a href="#work-ledger" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Shift &amp; Load Ledger</span>
+            </a>
+            <a href="#settlements" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Settlements</span>
+            </a>
+          </div>
+
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1.5">
+            <div class="flex items-center gap-1.5 text-light-on-surface">
+              <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">lock</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Driver-Only Scope</span>
+            </div>
+            <p id="drv-scope-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Tipper Truck &amp; Tractor drivers earn Day-Wage + Load Cost. JCB drivers earn Day-Wage + Truck Loading.
+            </p>
+          </div>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm pt-gutter-lg border-t border-light-outline-variant px-gutter-xs">
+        <div id="drv-avatar" class="w-8 h-8 rounded-full bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center font-headline text-label-md">KR</div>
+        <div class="flex flex-col">
+          <span id="drv-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Kiran Reddy</span>
+          <span id="drv-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Tipper · KA-01-HG-4412</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="min-h-16 py-3 bg-light-surface border-b border-light-outline-variant px-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <h1 id="drv-header-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Driver Portal — Tipper Truck</h1>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container shrink-0 whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span id="drv-status-pill" data-design-text-token="label-sm" class="font-label text-label-sm">On Route</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- Driver Type Switcher -->
+          <div role="tablist" aria-label="Driver vehicle type" class="inline-flex items-center p-1 bg-light-surface-container rounded-lg">
+            <button type="button" role="tab" data-drv-type="tipper" aria-selected="true" onclick="switchDriverType(&#39;tipper&#39;)" class="px-3 py-1 rounded-md bg-ink-active text-on-ink-active font-label text-label-sm whitespace-nowrap">Tipper Truck</button>
+            <button type="button" role="tab" data-drv-type="tractor" aria-selected="false" onclick="switchDriverType(&#39;tractor&#39;)" class="px-3 py-1 rounded-md text-light-on-surface-variant font-label text-label-sm whitespace-nowrap">Tractor</button>
+            <button type="button" role="tab" data-drv-type="jcb" aria-selected="false" onclick="switchDriverType(&#39;jcb&#39;)" class="px-3 py-1 rounded-md text-light-on-surface-variant font-label text-label-sm whitespace-nowrap">JCB</button>
+          </div>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-sm h-9 px-gutter-lg bg-light-primary-container text-light-on-primary-container rounded hover:opacity-95 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span id="drv-primary-cta" data-design-text-token="label-md" class="font-label text-label-md">Log Shift / Load</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+        <!-- Top KPI Cards -->
+        <section aria-label="Driver summary" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <article data-component-id="card-dark-hero" data-component-type="card" data-component-variant="elevated" class="bg-ink-active text-on-ink-active rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-ink-active">MTD Combined Settlement</span>
+            <div class="flex items-center gap-gutter-sm">
+              <p id="kpi-total-val" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-ink-active tabular-nums">₹12,400</p>
+              <span id="kpi-total-tag" data-design-text-token="label-sm" class="font-label text-label-sm text-on-ink-active/80 tabular-nums">Verified</span>
+            </div>
+            <span id="kpi-total-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink-active/60 tabular-nums">₹7,900 day-wage + ₹4,500 load cost</span>
+          </article>
+
+          <article data-component-id="card-blue-split" data-component-type="card" data-component-variant="elevated" class="bg-light-primary-container text-light-on-primary-container rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <span id="kpi-second-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary-container">Load Cost Earnings</span>
+            <div class="flex items-center gap-gutter-sm">
+              <p id="kpi-second-val" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-primary-container tabular-nums">₹4,500</p>
+              <span id="kpi-second-tag" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container tabular-nums">18 loads</span>
+            </div>
+            <span id="kpi-second-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container/90 tabular-nums">18 loads · ₹250/load rate</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Day-Wage Shifts (Dec)</span>
+            <div class="flex items-center gap-gutter-sm">
+              <p id="kpi-wage-val" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums">₹7,900</p>
+              <span id="kpi-wage-tag" data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">14 shifts</span>
+            </div>
+            <span id="kpi-wage-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">₹600 full day · ₹350 half day</span>
+          </article>
+        </section>
+
+        <!-- Active Task & Dual Pay Rules -->
+        <section id="vehicle-rate" aria-label="Active assignment and pay structure" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <article class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <div class="flex items-center gap-2">
+                  <h2 id="task-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Active Load #TRP-414</h2>
+                  <span id="active-trip-badge" class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">In Transit</span>
+                </div>
+                <p id="task-route" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Deccan Granite Works (Jigani) → Brick Yard A</p>
+              </div>
+              <span id="task-pay" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">₹250</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <div class="flex flex-col">
+                <span id="task-col1-lbl" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Cargo</span>
+                <span id="task-col1-val" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">Granite Slurry</span>
+              </div>
+              <div class="flex flex-col">
+                <span id="task-col2-lbl" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Loads</span>
+                <span id="task-col2-val" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">1 Load</span>
+              </div>
+              <div class="flex flex-col text-right">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Started</span>
+                <span id="task-col3-val" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">08:15 AM</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+              <button id="mark-delivered-btn" type="button" onclick="markTaskDone()" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-ink-active text-on-ink-active rounded font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                <span id="task-btn-label">Mark Delivered</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Assigned Vehicle &amp; Pay Rules</h2>
+                <p id="veh-model" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">12-Wheel Tipper Truck · KA-01-HG-4412</p>
+              </div>
+              <span id="veh-rule-badge" class="px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft font-label text-label-sm whitespace-nowrap">Day-Wage + Load Cost</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Day-Wage Rate</span>
+                <span id="veh-day-rate" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">₹600 / ₹350</span>
+              </div>
+              <div class="flex flex-col">
+                <span id="veh-var-lbl" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Load Rate</span>
+                <span id="veh-var-rate" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">₹250 / load</span>
+              </div>
+              <div class="flex flex-col text-right">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Payout Bank</span>
+                <span id="veh-bank" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">HDFC ·••7192</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-light-on-surface-variant pt-gutter-xs">
+              <span id="veh-routes" data-design-text-token="body-sm" class="font-body text-body-sm">Dual Pay: ₹600 Full / ₹350 Half Day + ₹250 per load (no distance billing)</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Shift & Load/Loading Ledger Table -->
+        <section id="work-ledger" aria-label="Driver shift and load ledger" class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Shift, Load &amp; Loading Ledger — Dec 2026</h2>
+            <span id="ledger-summary" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">14 shifts + 18 loads · ₹12,400</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant text-light-on-surface-variant">
+                  <th scope="col" class="py-3 px-4"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Ref ID</span></th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Date</span></th>
+                  <th scope="col" class="py-3 px-4"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Pay Type</span></th>
+                  <th scope="col" class="py-3 px-4"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Work / Load Detail</span></th>
+                  <th scope="col" class="py-3 px-4 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Amount</span></th>
+                  <th scope="col" class="py-3 px-4"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Status</span></th>
+                </tr>
+              </thead>
+              <tbody id="drv-ledger-body" class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums whitespace-nowrap">#TRP-414</td>
+                  <td class="py-3 px-4 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">29 Dec 2026</td>
+                  <td class="py-3 px-4 font-label text-label-sm text-light-primary whitespace-nowrap">Load Cost</td>
+                  <td class="py-3 px-4 font-body text-body-sm text-light-on-surface">Jigani → Brick Yard A · 1 Load · Granite Slurry</td>
+                  <td class="py-3 px-4 font-label text-label-md text-light-on-surface tabular-nums text-right whitespace-nowrap">₹250</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span id="row-active-status" class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">In Transit</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums whitespace-nowrap">#SHF-812</td>
+                  <td class="py-3 px-4 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">28 Dec 2026</td>
+                  <td class="py-3 px-4 font-label text-label-sm text-light-on-surface whitespace-nowrap">Day-Wage</td>
+                  <td class="py-3 px-4 font-body text-body-sm text-light-on-surface">Full Day Shift · Tipper Yard Standby &amp; Haul</td>
+                  <td class="py-3 px-4 font-label text-label-md text-light-on-surface tabular-nums text-right whitespace-nowrap">₹600</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Verified</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums whitespace-nowrap">#TRP-412</td>
+                  <td class="py-3 px-4 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">28 Dec 2026</td>
+                  <td class="py-3 px-4 font-label text-label-sm text-light-primary whitespace-nowrap">Load Cost</td>
+                  <td class="py-3 px-4 font-body text-body-sm text-light-on-surface">Jigani → Brick Yard A · 2 Loads · Slurry</td>
+                  <td class="py-3 px-4 font-label text-label-md text-light-on-surface tabular-nums text-right whitespace-nowrap">₹500</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Verified</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums whitespace-nowrap">#TRP-401</td>
+                  <td class="py-3 px-4 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">25 Dec 2026</td>
+                  <td class="py-3 px-4 font-label text-label-sm text-light-primary whitespace-nowrap">Load Cost</td>
+                  <td class="py-3 px-4 font-body text-body-sm text-light-on-surface">Brick Yard A → Skyline Residency · 3 Loads · 4,200 Bricks</td>
+                  <td class="py-3 px-4 font-label text-label-md text-light-on-surface tabular-nums text-right whitespace-nowrap">₹750</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft font-label text-label-sm">Settled</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const driverData = {
+      tipper: {
+        avatar: 'KR', name: 'Kiran Reddy', sub: 'Tipper · KA-01-HG-4412',
+        header: 'Driver Portal — Tipper Truck', pill: 'On Route', cta: 'Log Shift / Load',
+        totalVal: '₹12,400', totalSub: '₹7,900 day-wage + ₹4,500 load cost',
+        secTitle: 'Load Cost Earnings', secVal: '₹4,500', secTag: '18 loads', secSub: '18 loads · ₹250/load rate',
+        wageVal: '₹7,900', wageTag: '14 shifts', wageSub: '₹600 full day · ₹350 half day',
+        taskTitle: 'Active Load #TRP-414', taskStatus: 'In Transit', taskRoute: 'Deccan Granite Works (Jigani) → Brick Yard A', taskPay: '₹250',
+        c1Lbl: 'Cargo', c1Val: 'Granite Slurry', c2Lbl: 'Loads', c2Val: '1 Load', c3Val: '08:15 AM', btnLbl: 'Mark Delivered', doneLbl: 'POD Logged',
+        vehModel: '12-Wheel Tipper Truck · KA-01-HG-4412', ruleBadge: 'Day-Wage + Load Cost',
+        dayRate: '₹600 / ₹350', varLbl: 'Load Rate', varRate: '₹250 / load', bank: 'HDFC ·••7192',
+        routes: 'Dual Pay: ₹600 Full / ₹350 Half Day + ₹250 per load (no distance billing)',
+        summary: '14 shifts + 18 loads · ₹12,400',
+        rows: [
+          ['#TRP-414', '29 Dec 2026', 'Load Cost', 'Jigani → Brick Yard A · 1 Load · Granite Slurry', '₹250', 'In Transit', true],
+          ['#SHF-812', '28 Dec 2026', 'Day-Wage', 'Full Day Shift · Tipper Yard Standby & Haul', '₹600', 'Verified', false],
+          ['#TRP-412', '28 Dec 2026', 'Load Cost', 'Jigani → Brick Yard A · 2 Loads · Slurry', '₹500', 'Verified', false],
+          ['#TRP-401', '25 Dec 2026', 'Load Cost', 'Brick Yard A → Skyline Residency · 3 Loads · 4,200 Bricks', '₹750', 'Settled', false]
+        ]
+      },
+      tractor: {
+        avatar: 'MG', name: 'Mahesh Gowda', sub: 'Tractor · KA-01-TR-2204',
+        header: 'Driver Portal — Tractor', pill: 'On Route', cta: 'Log Shift / Load',
+        totalVal: '₹12,700', totalSub: '₹9,100 day-wage + ₹3,600 load cost',
+        secTitle: 'Load Cost Earnings', secVal: '₹3,600', secTag: '24 loads', secSub: '24 loads · ₹150/load rate',
+        wageVal: '₹9,100', wageTag: '16 shifts', wageSub: '₹600 full day · ₹350 half day',
+        taskTitle: 'Active Load #TRC-209', taskStatus: 'In Transit', taskRoute: 'Brick Yard A → Horizon Enclave', taskPay: '₹150',
+        c1Lbl: 'Cargo', c1Val: '1,800 Bricks', c2Lbl: 'Loads', c2Val: '1 Load', c3Val: '09:10 AM', btnLbl: 'Mark Delivered', doneLbl: 'POD Logged',
+        vehModel: 'Tractor & Trailer · KA-01-TR-2204', ruleBadge: 'Day-Wage + Load Cost',
+        dayRate: '₹600 / ₹350', varLbl: 'Load Rate', varRate: '₹150 / load', bank: 'SBI ·••3821',
+        routes: 'Dual Pay: ₹600 Full / ₹350 Half Day + ₹150 per load (no distance billing)',
+        summary: '16 shifts + 24 loads · ₹12,700',
+        rows: [
+          ['#TRC-209', '29 Dec 2026', 'Load Cost', 'Brick Yard A → Horizon Enclave · 1 Load · 1,800 Bricks', '₹150', 'In Transit', true],
+          ['#SHF-604', '28 Dec 2026', 'Day-Wage', 'Full Day Shift · Brick Yard Raw Soil Shifting', '₹600', 'Verified', false],
+          ['#TRC-205', '28 Dec 2026', 'Load Cost', 'Brick Yard A → Skyline Residency · 2 Loads · 3,600 Bricks', '₹300', 'Verified', false],
+          ['#TRC-198', '26 Dec 2026', 'Load Cost', 'River Sand Pit → Brick Yard A · 3 Loads · River Sand', '₹450', 'Settled', false]
+        ]
+      },
+      jcb: {
+        avatar: 'SY', name: 'Suresh Yadav', sub: 'JCB · KA-01-JC-0918',
+        header: 'Driver Portal — JCB Loader', pill: 'Loading', cta: 'Log Shift / Truck Load',
+        totalVal: '₹45,800', totalSub: '₹22,800 day-wage + ₹23,000 truck loading',
+        secTitle: 'Truck Loading Earnings', secVal: '₹23,000', secTag: '46 trucks', secSub: '46 trucks · ₹500/truck loading',
+        wageVal: '₹22,800', wageTag: '20 shifts', wageSub: '₹1,200 full day · ₹600 half day',
+        taskTitle: 'Active Loading #LOD-318', taskStatus: 'Loading', taskRoute: 'Brick Yard A · Loading Tipper KA-01-HG-4412', taskPay: '₹500',
+        c1Lbl: 'Material', c1Val: 'Raw Soil / Ash', c2Lbl: 'Trucks', c2Val: '1 Truck', c3Val: '09:30 AM', btnLbl: 'Mark Truck Loaded', doneLbl: 'Truck Loaded',
+        vehModel: 'JCB 3DX Excavator Loader · KA-01-JC-0918', ruleBadge: 'Day-Wage + Truck Loading',
+        dayRate: '₹1,200 / ₹600', varLbl: 'Loading Rate', varRate: '₹500 / truck', bank: 'ICICI ·••6610',
+        routes: 'Dual Pay: ₹1,200 Full / ₹600 Half Day + ₹500 per truck loaded',
+        summary: '20 shifts + 46 trucks loaded · ₹45,800',
+        rows: [
+          ['#LOD-318', '29 Dec 2026', 'Truck Loading', 'Loaded Tipper KA-01-HG-4412 · 1 Truck · Raw Soil', '₹500', 'Loading', true],
+          ['#SHF-902', '28 Dec 2026', 'Day-Wage', 'Full Day Shift · Brick Yard A Hopper Feed', '₹1,200', 'Verified', false],
+          ['#LOD-314', '28 Dec 2026', 'Truck Loading', 'Loaded Tractor KA-01-TR-2204 · 1 Truck · Brick Bat', '₹500', 'Verified', false],
+          ['#LOD-309', '26 Dec 2026', 'Truck Loading', 'Loaded Tipper KA-01-HG-4412 · 2 Trucks · Slurry Cake', '₹1,000', 'Settled', false]
+        ]
+      }
+    };
+
+    function switchDriverType(type) {
+      const d = driverData[type];
+      if (!d) return;
+      document.querySelectorAll('[data-drv-type]').forEach((btn) => {
+        const active = btn.getAttribute('data-drv-type') === type;
+        btn.setAttribute('aria-selected', String(active));
+        btn.classList.toggle('bg-ink-active', active);
+        btn.classList.toggle('text-on-ink-active', active);
+        btn.classList.toggle('text-light-on-surface-variant', !active);
+      });
+
+      document.getElementById('drv-avatar').textContent = d.avatar;
+      document.getElementById('drv-name').textContent = d.name;
+      document.getElementById('drv-sub').textContent = d.sub;
+      document.getElementById('drv-header-title').textContent = d.header;
+      document.getElementById('drv-status-pill').textContent = d.pill;
+      document.getElementById('drv-primary-cta').textContent = d.cta;
+
+      document.getElementById('kpi-total-val').textContent = d.totalVal;
+      document.getElementById('kpi-total-sub').textContent = d.totalSub;
+      document.getElementById('kpi-second-title').textContent = d.secTitle;
+      document.getElementById('kpi-second-val').textContent = d.secVal;
+      document.getElementById('kpi-second-tag').textContent = d.secTag;
+      document.getElementById('kpi-second-sub').textContent = d.secSub;
+      document.getElementById('kpi-wage-val').textContent = d.wageVal;
+      document.getElementById('kpi-wage-tag').textContent = d.wageTag;
+      document.getElementById('kpi-wage-sub').textContent = d.wageSub;
+
+      document.getElementById('task-title').textContent = d.taskTitle;
+      const badge = document.getElementById('active-trip-badge');
+      badge.textContent = d.taskStatus;
+      badge.className = 'px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
+      document.getElementById('task-route').textContent = d.taskRoute;
+      document.getElementById('task-pay').textContent = d.taskPay;
+      document.getElementById('task-col1-lbl').textContent = d.c1Lbl;
+      document.getElementById('task-col1-val').textContent = d.c1Val;
+      document.getElementById('task-col2-lbl').textContent = d.c2Lbl;
+      document.getElementById('task-col2-val').textContent = d.c2Val;
+      document.getElementById('task-col3-val').textContent = d.c3Val;
+
+      const btn = document.getElementById('mark-delivered-btn');
+      btn.disabled = false;
+      btn.classList.remove('opacity-50');
+      btn.innerHTML = `<span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span><span id="task-btn-label">${d.btnLbl}</span>`;
+      btn.setAttribute('data-done-lbl', d.doneLbl);
+
+      document.getElementById('veh-model').textContent = d.vehModel;
+      document.getElementById('veh-rule-badge').textContent = d.ruleBadge;
+      document.getElementById('veh-day-rate').textContent = d.dayRate;
+      document.getElementById('veh-var-lbl').textContent = d.varLbl;
+      document.getElementById('veh-var-rate').textContent = d.varRate;
+      document.getElementById('veh-bank').textContent = d.bank;
+      document.getElementById('veh-routes').textContent = d.routes;
+      document.getElementById('ledger-summary').textContent = d.summary;
+
+      document.getElementById('drv-ledger-body').innerHTML = d.rows.map((r) => {
+        const payColor = r[2] === 'Day-Wage' ? 'text-light-on-surface' : 'text-light-primary';
+        let stClass = 'bg-success-container text-on-success-container';
+        if (r[5] === 'In Transit' || r[5] === 'Loading') stClass = 'bg-warning-container text-on-warning-container';
+        else if (r[5] === 'Settled') stClass = 'bg-light-primary-soft text-light-on-primary-soft';
+        return `<tr>
+          <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums whitespace-nowrap">${r[0]}</td>
+          <td class="py-3 px-4 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">${r[1]}</td>
+          <td class="py-3 px-4 font-label text-label-sm ${payColor} whitespace-nowrap">${r[2]}</td>
+          <td class="py-3 px-4 font-body text-body-sm text-light-on-surface">${r[3]}</td>
+          <td class="py-3 px-4 font-label text-label-md text-light-on-surface tabular-nums text-right whitespace-nowrap">${r[4]}</td>
+          <td class="py-3 px-4 whitespace-nowrap"><span ${r[6] ? 'id="row-active-status"' : ''} class="px-2 py-0.5 rounded-full ${stClass} font-label text-label-sm">${r[5]}</span></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function markTaskDone() {
+      const badge = document.getElementById('active-trip-badge');
+      const rowStatus = document.getElementById('row-active-status');
+      const btn = document.getElementById('mark-delivered-btn');
+      const doneLbl = btn.getAttribute('data-done-lbl') || 'Completed';
+      if (badge) {
+        badge.textContent = 'Completed';
+        badge.className = 'px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+      }
+      if (rowStatus) {
+        rowStatus.textContent = 'Completed';
+        rowStatus.className = 'px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add('opacity-50');
+        btn.innerHTML = `<span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span><span>${doneLbl}</span>`;
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,492 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Profile &amp; Ledger Summary Pop-up — BuildGrid ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'ink-active': '#14161D',
+        'on-ink-active': '#FFFFFF',
+        'light-primary': '#003BC3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2454E8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-soft': '#EEF2FF',
+        'light-on-primary-soft': '#1B4EE3',
+        'light-secondary': '#4B5B9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0E7FF',
+        'light-on-secondary-container': '#1E293B',
+        'light-tertiary': '#892B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F8FC',
+        'light-on-background': '#14161D',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#14161D',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FC',
+        'light-surface-container': '#F1F3F9',
+        'light-surface-container-high': '#E8EBF2',
+        'light-surface-container-highest': '#E0E3EC',
+        'light-on-surface-variant': '#525866',
+        'light-outline': '#747687',
+        'light-outline-variant': '#E5E7EB',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#2454E8',
+        'dark-on-primary-container': '#DADFFF',
+        'dark-primary-soft': '#1E293B',
+        'dark-on-primary-soft': '#B7C4FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1B2B68',
+        'dark-secondary-container': '#354583',
+        'dark-on-secondary-container': '#A6B5FB',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1EE',
+        'dark-surface': '#191B24',
+        'dark-on-surface': '#E2E1EE',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1E1F28',
+        'dark-surface-container-high': '#282933',
+        'dark-surface-container-highest': '#33343E',
+        'dark-on-surface-variant': '#C4C5D8',
+        'dark-outline': '#8E90A1',
+        'dark-outline-variant': '#2E3039',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Hubot Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-transparent text-light-on-background font-body antialiased m-0 p-0">
+  <div role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" class="w-full max-w-[540px] bg-light-surface border border-light-outline-variant rounded-xl shadow-lg overflow-hidden">
+    <!-- Modal Header -->
+    <div class="flex items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div id="detail-avatar" class="w-10 h-10 rounded-full bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center font-headline text-label-lg shrink-0">RK</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h2 id="detail-modal-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Ramesh Kumar</h2>
+            <span id="detail-status-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap shrink-0">
+              <span id="detail-status-dot" class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              <span id="detail-status-text" data-design-text-token="label-sm" class="font-label text-label-sm">KYC Verified</span>
+            </span>
+          </div>
+          <p id="detail-subtitle" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">#PRF-LBR-101 · Labour · labour_portal</p>
+        </div>
+      </div>
+      <button type="button" aria-label="Close profile summary" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Category Preview Switcher -->
+      <div role="tablist" aria-label="Preview profile type" class="grid grid-cols-6 gap-1 p-1 bg-light-surface-container rounded-md border border-light-outline-variant">
+        <button type="button" role="tab" aria-selected="false" data-prole="admin" onclick="selectDetailProfile(&#39;admin&#39;)" class="px-1.5 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+          Admin
+        </button>
+        <button type="button" role="tab" aria-selected="true" data-prole="labour" onclick="selectDetailProfile(&#39;labour&#39;)" class="px-1.5 py-1.5 rounded bg-light-surface text-light-on-surface shadow-sm font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+          Labour
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-prole="driver" onclick="selectDetailProfile(&#39;driver&#39;)" class="px-1.5 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+          Driver
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-prole="mason" onclick="selectDetailProfile(&#39;mason&#39;)" class="px-1.5 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+          Mason
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-prole="client" onclick="selectDetailProfile(&#39;client&#39;)" class="px-1.5 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+          Client
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-prole="granite" onclick="selectDetailProfile(&#39;granite&#39;)" class="px-1.5 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+          Granite
+        </button>
+      </div>
+
+      <!-- Key Metadata Grid -->
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-3 flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Phone &amp; Joined</span>
+          <span id="meta-contact" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">+91 98451 22310</span>
+          <span id="meta-joined" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Joined 14 Mar 2025</span>
+        </div>
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-3 flex flex-col gap-0.5">
+          <span id="meta-assign-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Assigned Unit</span>
+          <span id="meta-assign" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Brick Yard A · Wrap</span>
+          <span id="meta-rate" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Full Day · ₹600/shift</span>
+        </div>
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-3 flex flex-col gap-0.5">
+          <span id="meta-kyc-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Aadhaar / KYC</span>
+          <span id="meta-kyc" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">XXXX-XXXX-4821</span>
+        </div>
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-3 flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Payout / Bank</span>
+          <span id="meta-bank" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">SBI ·••4410 · UPI</span>
+        </div>
+      </div>
+
+      <!-- Recent Ledger Activity -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Recent Ledger Activity</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Dec 2026</span>
+        </div>
+        <div class="border border-light-outline-variant rounded-md overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-3 py-2 text-light-on-surface-variant font-label text-label-sm">Date</th>
+                <th scope="col" class="px-3 py-2 text-light-on-surface-variant font-label text-label-sm">Ref</th>
+                <th scope="col" class="px-3 py-2 text-light-on-surface-variant font-label text-label-sm">Work / Ledger</th>
+                <th scope="col" class="px-3 py-2 text-light-on-surface-variant font-label text-label-sm text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-rows" class="divide-y divide-light-outline-variant">
+              <tr>
+                <td class="px-3 py-2 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">28 Dec 2026</td>
+                <td class="px-3 py-2 font-mono text-mono-sm text-light-on-surface whitespace-nowrap">#TKN-9042</td>
+                <td class="px-3 py-2 font-body text-body-sm text-light-on-surface-variant">Full Day Shift · Yard A</td>
+                <td class="px-3 py-2 font-label text-label-md text-light-on-surface tabular-nums text-right whitespace-nowrap">₹600</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">27 Dec 2026</td>
+                <td class="px-3 py-2 font-mono text-mono-sm text-light-on-surface whitespace-nowrap">#TKN-9018</td>
+                <td class="px-3 py-2 font-body text-body-sm text-light-on-surface-variant">Full Day Overtime</td>
+                <td class="px-3 py-2 font-label text-label-md text-light-on-surface tabular-nums text-right whitespace-nowrap">₹1,000</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">26 Dec 2026</td>
+                <td class="px-3 py-2 font-mono text-mono-sm text-light-on-surface whitespace-nowrap">#TKN-8991</td>
+                <td class="px-3 py-2 font-body text-body-sm text-light-on-surface-variant">Full Day Shift · Yard A</td>
+                <td class="px-3 py-2 font-label text-label-md text-light-on-surface tabular-nums text-right whitespace-nowrap">₹600</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Month-to-Date Summary Strip -->
+      <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <span id="mtd-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">MTD Payable (Dec 2026)</span>
+          <span id="mtd-value" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">₹14,800</span>
+        </div>
+        <div class="flex flex-col items-end gap-0.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Settlement</span>
+          <span id="mtd-note" data-design-text-token="label-md" class="font-label text-label-md text-success tabular-nums">22 shifts · Ready</span>
+        </div>
+      </div>
+
+      <!-- Impersonation Confirmation Strip (Hidden until clicked) -->
+      <div id="detail-impersonation-banner" class="hidden bg-ink-active text-on-ink-active rounded-md px-3.5 py-2.5 items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">login</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm truncate">Logged in as <strong id="detail-impersonation-target" class="font-headline"></strong></span>
+        </div>
+        <button type="button" onclick="const b = document.getElementById(&#39;detail-impersonation-banner&#39;); b.classList.add(&#39;hidden&#39;); b.classList.remove(&#39;flex&#39;);" class="px-2 py-1 rounded bg-light-surface text-ink-active font-label text-label-sm shrink-0">Exit</button>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <button type="button" class="inline-flex items-center gap-1.5 h-9 px-3 rounded text-warning hover:bg-warning-container/40 font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+          <span>Delete</span>
+        </button>
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low whitespace-nowrap transition-colors duration-state-change">
+            Close
+          </button>
+          <button type="button" onclick="const t = document.getElementById(&#39;detail-modal-title&#39;).textContent; document.getElementById(&#39;detail-impersonation-target&#39;).textContent = t; const b = document.getElementById(&#39;detail-impersonation-banner&#39;); b.classList.remove(&#39;hidden&#39;); b.classList.add(&#39;flex&#39;);" class="inline-flex items-center justify-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface hover:bg-light-primary-soft hover:text-light-on-primary-soft hover:border-light-primary whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">login</span>
+            <span>Login as</span>
+          </button>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-1.5 h-9 px-gutter-md bg-light-primary text-light-on-primary rounded font-label text-label-md hover:bg-light-primary-container whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+            <span>Edit Profile</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const detailProfiles = {
+      admin: {
+        avatar: 'RN',
+        name: 'Rajesh Nair',
+        subtitle: '#PRF-ADM-001 · ERP Admin · admin',
+        statusText: 'Portal Active',
+        isPrimary: true,
+        contact: '+91 98450 11200',
+        joined: 'Joined 02 Jan 2025',
+        assignLabel: 'Vertical Scope',
+        assign: 'All 4 Verticals, B2 & RBAC',
+        rate: '2FA + Turso Session',
+        kycLabel: 'Employee / PAN',
+        kyc: 'AABPN4412K',
+        bank: 'Full ERP Admin Policy',
+        mtdLabel: 'Audit Actions (Dec 2026)',
+        mtdValue: '142 Logs',
+        mtdNote: 'Last active · Just now',
+        rows: [
+          ['28 Dec 2026', '#AUD-912', 'Updated RBAC role policy', 'Enforced'],
+          ['27 Dec 2026', '#AUD-904', 'Verified B2 snapshot hash', 'Synced'],
+          ['26 Dec 2026', '#AUD-889', 'Approved Month-Close #DEC', 'Closed']
+        ]
+      },
+      labour: {
+        avatar: 'RK',
+        name: 'Ramesh Kumar',
+        subtitle: '#PRF-LBR-101 · Labour · labour_portal',
+        statusText: 'KYC Verified',
+        isPrimary: false,
+        contact: '+91 98451 22310',
+        joined: 'Joined 14 Mar 2025',
+        assignLabel: 'Assigned Unit',
+        assign: 'Brick Yard A · Wrap',
+        rate: 'Full Day · ₹600/shift',
+        kycLabel: 'Aadhaar / KYC',
+        kyc: 'XXXX-XXXX-4821',
+        bank: 'SBI ·••4410 · UPI',
+        mtdLabel: 'MTD Payable (Dec 2026)',
+        mtdValue: '₹14,800',
+        mtdNote: '22 shifts · Ready',
+        rows: [
+          ['28 Dec 2026', '#TKN-9042', 'Full Day Shift · Yard A', '₹600'],
+          ['27 Dec 2026', '#TKN-9018', 'Full Day Overtime', '₹1,000'],
+          ['26 Dec 2026', '#TKN-8991', 'Full Day Shift · Yard A', '₹600']
+        ]
+      },
+      driver: {
+        avatar: 'KR',
+        name: 'Kiran Reddy',
+        subtitle: '#PRF-DRV-201 · Driver',
+        statusText: 'On Route',
+        isPrimary: false,
+        contact: '+91 98801 33421',
+        joined: 'Joined 09 Jan 2025',
+        assignLabel: 'Assigned Vehicle',
+        assign: 'KA-01-HG-4412 · HMV',
+        rate: 'Granite Slurry · ₹18/km',
+        kycLabel: 'Driving License',
+        kyc: 'KA01-20210048912',
+        bank: 'HDFC ·••7192 · NEFT',
+        mtdLabel: 'MTD Trip Settlement',
+        mtdValue: '₹28,440',
+        mtdNote: '18 trips · Verified',
+        rows: [
+          ['28 Dec 2026', '#TRP-412', 'Slurry · 84 km', '₹1,512'],
+          ['27 Dec 2026', '#TRP-408', 'Slurry · 92 km', '₹1,656'],
+          ['25 Dec 2026', '#TRP-401', 'Brick Load · 76 km', '₹1,368']
+        ]
+      },
+      mason: {
+        avatar: 'VR',
+        name: 'Venkatesh Rao',
+        subtitle: '#PRF-MSN-301 · Mason',
+        statusText: 'Active',
+        isPrimary: false,
+        contact: '+91 98440 61902',
+        joined: 'Joined 12 Feb 2025',
+        assignLabel: 'Assigned Site',
+        assign: 'Horizon Enclave',
+        rate: '5.7" & 6" Laying · ₹4.5/brick',
+        kycLabel: 'Aadhaar / Skill ID',
+        kyc: 'XXXX-XXXX-7734',
+        bank: 'Canara ·••3104 · UPI',
+        mtdLabel: 'MTD Masonry Payable',
+        mtdValue: '₹34,200',
+        mtdNote: '7,600 bricks · Approved',
+        rows: [
+          ['28 Dec 2026', '#MSN-318', '6" Laying · 420 bricks', '₹1,890'],
+          ['27 Dec 2026', '#MSN-314', '5.7" Laying · 380 bricks', '₹1,710'],
+          ['26 Dec 2026', '#MSN-309', '6" Laying · 450 bricks', '₹2,025']
+        ]
+      },
+      client: {
+        avatar: 'AM',
+        name: 'Arjun Mehta',
+        subtitle: '#PRF-CLN-401 · Client',
+        statusText: 'Portal Active',
+        isPrimary: true,
+        contact: '+91 98450 88120',
+        joined: 'Onboarded 18 Apr 2026',
+        assignLabel: 'Linked Project',
+        assign: 'Skyline Residency',
+        rate: 'Contract · ₹42,50,000',
+        kycLabel: 'PAN / GSTIN',
+        kyc: 'AABCM4821K',
+        bank: 'ICICI ·••9920 · RTGS',
+        mtdLabel: 'Total Received (FY 26)',
+        mtdValue: '₹28,50,000',
+        mtdNote: '₹14,00,000 balance',
+        rows: [
+          ['26 Dec 2026', '#INV-881', 'Milestone 3 · Slab', '₹8,50,000'],
+          ['10 Dec 2026', '#INV-842', 'Brick & Masonry Batch', '₹4,20,000'],
+          ['22 Nov 2026', '#INV-795', 'Milestone 2 · Plinth', '₹7,80,000']
+        ]
+      },
+      granite: {
+        avatar: 'DG',
+        name: 'Deccan Granite Works',
+        subtitle: '#PRF-GRN-501 · Granite Factory',
+        statusText: 'B2B Scoped',
+        isPrimary: true,
+        contact: '+91 80412 90340',
+        joined: 'Onboarded 11 Jan 2025',
+        assignLabel: 'Factory Location',
+        assign: 'Jigani Industrial Area',
+        rate: 'Slurry · ₹420/T · 142 T/mo',
+        kycLabel: 'GSTIN',
+        kyc: '29AABCD1234E1Z5',
+        bank: 'Axis ·••5501 · NEFT',
+        mtdLabel: 'MTD Slurry Billed (Dec)',
+        mtdValue: '₹59,640',
+        mtdNote: '142.0 T · Portal Synced',
+        rows: [
+          ['28 Dec 2026', '#SLR-209', '18.5 T Slurry @ ₹420/T', '₹7,770'],
+          ['26 Dec 2026', '#SLR-204', '22.0 T Slurry @ ₹420/T', '₹9,240'],
+          ['23 Dec 2026', '#SLR-198', '19.5 T Slurry @ ₹420/T', '₹8,190']
+        ]
+      }
+    };
+
+    function selectDetailProfile(role) {
+      const p = detailProfiles[role];
+      if (!p) return;
+      document.querySelectorAll('[role="tab"][data-prole]').forEach((btn) => {
+        const active = btn.getAttribute('data-prole') === role;
+        btn.setAttribute('aria-selected', String(active));
+        btn.classList.toggle('bg-light-surface', active);
+        btn.classList.toggle('text-light-on-surface', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('text-light-on-surface-variant', !active);
+      });
+
+      document.getElementById('detail-avatar').textContent = p.avatar;
+      document.getElementById('detail-modal-title').textContent = p.name;
+      document.getElementById('detail-subtitle').textContent = p.subtitle;
+
+      const badge = document.getElementById('detail-status-badge');
+      const dot = document.getElementById('detail-status-dot');
+      const text = document.getElementById('detail-status-text');
+      if (p.isPrimary) {
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap shrink-0';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-light-primary-container';
+      } else {
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap shrink-0';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-success';
+      }
+      text.textContent = p.statusText;
+
+      document.getElementById('meta-contact').textContent = p.contact;
+      document.getElementById('meta-joined').textContent = p.joined;
+      document.getElementById('meta-assign-label').textContent = p.assignLabel;
+      document.getElementById('meta-assign').textContent = p.assign;
+      document.getElementById('meta-rate').textContent = p.rate;
+      document.getElementById('meta-kyc-label').textContent = p.kycLabel;
+      document.getElementById('meta-kyc').textContent = p.kyc;
+      document.getElementById('meta-bank').textContent = p.bank;
+      document.getElementById('mtd-label').textContent = p.mtdLabel;
+      document.getElementById('mtd-value').textContent = p.mtdValue;
+      document.getElementById('mtd-note').textContent = p.mtdNote;
+
+      document.getElementById('ledger-rows').innerHTML = p.rows.map(r => `
+        <tr>
+          <td class="px-3 py-2 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">${r[0]}</td>
+          <td class="px-3 py-2 font-mono text-mono-sm text-light-on-surface whitespace-nowrap">${r[1]}</td>
+          <td class="px-3 py-2 font-body text-body-sm text-light-on-surface-variant">${r[2]}</td>
+          <td class="px-3 py-2 font-label text-label-md text-light-on-surface tabular-nums text-right whitespace-nowrap">${r[3]}</td>
+        </tr>
+      `).join('');
+    }
+  </script>
+
+
+</body></html>

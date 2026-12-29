@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Construction Projects &amp; Approvals — BuildGrid ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'ink-active': '#14161D',
+        'on-ink-active': '#FFFFFF',
+        'light-primary': '#003BC3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2454E8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-soft': '#EEF2FF',
+        'light-on-primary-soft': '#1B4EE3',
+        'light-secondary': '#4B5B9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0E7FF',
+        'light-on-secondary-container': '#1E293B',
+        'light-tertiary': '#892B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F8FC',
+        'light-on-background': '#14161D',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#14161D',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FC',
+        'light-surface-container': '#F1F3F9',
+        'light-surface-container-high': '#E8EBF2',
+        'light-surface-container-highest': '#E0E3EC',
+        'light-on-surface-variant': '#525866',
+        'light-outline': '#747687',
+        'light-outline-variant': '#E5E7EB',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#2454E8',
+        'dark-on-primary-container': '#DADFFF',
+        'dark-primary-soft': '#1E293B',
+        'dark-on-primary-soft': '#B7C4FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1B2B68',
+        'dark-secondary-container': '#354583',
+        'dark-on-secondary-container': '#A6B5FB',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1EE',
+        'dark-surface': '#191B24',
+        'dark-on-surface': '#E2E1EE',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1E1F28',
+        'dark-surface-container-high': '#282933',
+        'dark-surface-container-highest': '#33343E',
+        'dark-on-surface-variant': '#C4C5D8',
+        'dark-outline': '#8E90A1',
+        'dark-outline-variant': '#2E3039',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Hubot Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside class="hidden lg:flex w-60 shrink-0 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between px-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-ink-active text-on-ink-active flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+            </div>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">BuildGrid</span>
+          </div>
+          <button type="button" aria-label="Collapse sidebar" class="text-light-on-surface-variant hover:text-light-on-surface p-1 rounded">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase px-gutter-md mb-1">Main Menu</span>
+            <a href="#pnl" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">P&amp;L Overview</span>
+            </a>
+            <a href="#manufacturing" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">factory</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Manufacturing</span>
+            </a>
+            <a href="#construction" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-ink-active text-on-ink-active">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">engineering</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Construction</span>
+            </a>
+            <a href="#transport" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Transport</span>
+            </a>
+            <a href="#affiliates" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">handshake</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Dealers &amp; Affiliates</span>
+            </a>
+            <a href="#close-history" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Close History</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase px-gutter-md mb-1">System</span>
+            <a href="#backups" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cloud_upload</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">B2 Backups</span>
+            </a>
+            <a href="#profiles-access" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">manage_accounts</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Profiles &amp; Access</span>
+            </a>
+            <a href="#site-yard-settings" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Site &amp; Yard Settings</span>
+            </a>
+            <a href="#settings" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-light-outline-variant">
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-ink-active text-on-ink-active">
+              <span class="material-symbols-outlined text-[12px]" aria-hidden="true">schedule</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4 days left</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            December month-close &amp; B2 snapshot due 31 Dec.
+          </p>
+          <button type="button" class="w-full py-1.5 bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Review Close</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between px-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded-full bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center font-headline text-label-md">VK</div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Vikram Kulkarni</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Construction Admin</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">unfold_more</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-light-surface border-b border-light-outline-variant px-gutter-xl flex items-center justify-between">
+        <div class="flex items-center gap-gutter-md">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Construction &amp; Approvals</h1>
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container">
+            <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">14 Pending Approvals</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 bg-light-surface text-light-on-surface-variant border border-light-outline-variant rounded-full hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread alerts" class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-light-error"></span>
+          </button>
+          <div class="hidden sm:flex items-center gap-1 px-gutter-xs">
+            <span class="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-sm">RK</span>
+            <span class="w-8 h-8 rounded-full bg-ink-active text-on-ink-active flex items-center justify-center font-label text-label-sm">VK</span>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="New project" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface text-light-on-surface border border-light-outline-variant rounded-full hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-xl flex flex-col gap-section max-w-[1440px] w-full mx-auto">
+        <!-- Sub-header -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="max-w-full overflow-x-auto">
+            <div role="tablist" aria-label="Construction views" class="inline-flex items-center gap-gutter-xs p-gutter-xs bg-light-surface-container rounded">
+              <button role="tab" aria-selected="true" class="px-gutter-md py-1.5 bg-light-surface text-light-on-surface rounded-sm shadow-sm shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Bricklaying Approvals</span>
+              </button>
+              <button role="tab" aria-selected="false" class="px-gutter-md py-1.5 text-light-on-surface-variant hover:text-light-on-surface rounded-sm shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Active Projects</span>
+              </button>
+              <button role="tab" aria-selected="false" class="px-gutter-md py-1.5 text-light-on-surface-variant hover:text-light-on-surface rounded-sm shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Linked Deliveries</span>
+              </button>
+              <button role="tab" aria-selected="false" class="px-gutter-md py-1.5 text-light-on-surface-variant hover:text-light-on-surface rounded-sm shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Closed Reports</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-surface text-light-on-surface border border-light-outline-variant rounded hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">done_all</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Approve Selected</span>
+            </button>
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-primary-container text-light-on-primary-container rounded hover:bg-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Close Project &amp; Export PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Row -->
+        <section aria-label="Construction metrics" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Active Projects</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Client Portal Live</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-md">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">6 Sites</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-soft">2 ready to close</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Pending Floor Tokens</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning">Action Needed</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-md">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">14 Tokens</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">58,400 bricks</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Approved Project Spend</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">This Month</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-md">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹14,92,000</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-success">Synced to P&amp;L</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Selectable Approvals Table -->
+        <section aria-label="Bricklaying floor token approvals">
+          <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bricklaying Floor Tokens</h2>
+              <div class="flex items-center gap-gutter-sm">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_list</span>
+                  <span data-design-text-token="label-md">Pending Only</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-md bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface whitespace-nowrap shrink-0" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_vert</span>
+                  <span data-design-text-token="label-md">Sort</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-xl py-gutter-md text-light-on-surface-variant" aria-sort="none"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Token ID</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap" aria-sort="descending"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Date</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_downward</span></span></th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant" aria-sort="none"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Project &amp; Floor</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant" aria-sort="none"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Mason</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant" aria-sort="none"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Bricks Laid</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Linked Delivery</span></th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant text-right" aria-sort="none"><span class="inline-flex items-center justify-end gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Approval</span><span class="material-symbols-outlined text-[14px]" aria-hidden="true">unfold_more</span></span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-md w-12 text-light-on-surface-variant text-right"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#BT-9021</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">28 Dec 2026</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Skyline Residency · Floor 3</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ravi Kumar</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">4,200</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#DEL-318</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Pending</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right"><button type="button" aria-label="View, edit, or delete #BT-9021" title="View, edit, or delete token" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#BT-9019</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">27 Dec 2026</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Greenfield Villas · Block A</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Manoj Gowda</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">6,800</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#DEL-312</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Approved</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right"><button type="button" aria-label="View, edit, or delete #BT-9019" title="View, edit, or delete token" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-xl py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">#BT-9015</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">26 Dec 2026</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Apex Tech Park · Wing 2</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Imran Pasha</span></td>
+                    <td class="px-gutter-lg py-gutter-md tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">9,500</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#DEL-305</span></td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Approved</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right"><button type="button" aria-label="View, edit, or delete #BT-9015" title="View, edit, or delete token" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

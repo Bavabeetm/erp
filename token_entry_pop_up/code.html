@@ -1,0 +1,432 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Token Entry Pop-up — BuildGrid ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'ink-active': '#14161D',
+        'on-ink-active': '#FFFFFF',
+        'light-primary': '#003BC3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2454E8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-soft': '#EEF2FF',
+        'light-on-primary-soft': '#1B4EE3',
+        'light-secondary': '#4B5B9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0E7FF',
+        'light-on-secondary-container': '#1E293B',
+        'light-tertiary': '#892B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F8FC',
+        'light-on-background': '#14161D',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#14161D',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FC',
+        'light-surface-container': '#F1F3F9',
+        'light-surface-container-high': '#E8EBF2',
+        'light-surface-container-highest': '#E0E3EC',
+        'light-on-surface-variant': '#525866',
+        'light-outline': '#747687',
+        'light-outline-variant': '#E5E7EB',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#2454E8',
+        'dark-on-primary-container': '#DADFFF',
+        'dark-primary-soft': '#1E293B',
+        'dark-on-primary-soft': '#B7C4FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1B2B68',
+        'dark-secondary-container': '#354583',
+        'dark-on-secondary-container': '#A6B5FB',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1EE',
+        'dark-surface': '#191B24',
+        'dark-on-surface': '#E2E1EE',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1E1F28',
+        'dark-surface-container-high': '#282933',
+        'dark-surface-container-highest': '#33343E',
+        'dark-on-surface-variant': '#C4C5D8',
+        'dark-outline': '#8E90A1',
+        'dark-outline-variant': '#2E3039',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Hubot Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-transparent text-light-on-background font-body antialiased m-0 p-0">
+  <div role="dialog" aria-modal="true" aria-labelledby="token-modal-title" class="w-full max-w-[540px] bg-light-surface border border-light-outline-variant rounded-xl shadow-lg overflow-hidden">
+    <!-- Modal Header -->
+    <div class="flex items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-md bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+        </div>
+        <div>
+          <h2 id="token-modal-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">New Daily Token Entry</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Auto-generates token ID &amp; calculates piece-rate payable</p>
+        </div>
+      </div>
+      <button type="button" aria-label="Close token entry pop-up" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <form class="p-gutter-xl flex flex-col gap-gutter-lg" onsubmit="event.preventDefault();">
+      <!-- Token Category Tabs -->
+      <div class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Token Category</span>
+        <div role="tablist" aria-label="Token category" class="grid grid-cols-3 gap-1 p-1 bg-light-surface-container rounded-md border border-light-outline-variant">
+          <button type="button" role="tab" aria-selected="true" data-cat="production" onclick="selectTokenCategory(&#39;production&#39;)" class="px-2.5 py-1.5 rounded bg-light-surface text-light-on-surface shadow-sm font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Brick Production
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-cat="delivery" onclick="selectTokenCategory(&#39;delivery&#39;)" class="px-2.5 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Brick Delivery
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-cat="labour" onclick="selectTokenCategory(&#39;labour&#39;)" class="px-2.5 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Day-Wage Shift
+          </button>
+        </div>
+      </div>
+
+      <!-- Date & Brick Shift / Site Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Token Date</span>
+          <input id="token-date-input" type="date" value="2026-12-28" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+        <div class="flex flex-col gap-1.5">
+          <span id="unit-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Brick Shift</span>
+          <div id="shift-toggle" role="radiogroup" aria-label="Brick shift" class="grid grid-cols-2 gap-1 h-10 p-1 bg-light-surface-container rounded border border-light-outline-variant">
+            <button type="button" role="radio" aria-checked="true" data-shift="day" onclick="selectBrickShift(&#39;day&#39;)" class="inline-flex items-center justify-center gap-1.5 rounded bg-light-surface text-light-on-surface shadow-sm font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">light_mode</span>
+              <span>Day Shift</span>
+            </button>
+            <button type="button" role="radio" aria-checked="false" data-shift="night" onclick="selectBrickShift(&#39;night&#39;)" class="inline-flex items-center justify-center gap-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">dark_mode</span>
+              <span>Night Shift</span>
+            </button>
+          </div>
+          <select id="unit-select" class="hidden h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option>Skyline Residency</option>
+            <option>Greenfield Villas</option>
+            <option>Apex Tech Park</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Selectable Labours -->
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between">
+          <label id="assignee-label" for="labour-select" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Select Labours</label>
+          <span id="labour-count" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-soft bg-light-primary-soft px-2 py-0.5 rounded-full tabular-nums">2 Selected</span>
+        </div>
+        <select id="labour-select" onchange="addLabourChip(this)" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <option value>+ Select labour to assign...</option>
+          <option value="Ramesh Kumar|#PRF-LBR-101">Ramesh Kumar</option>
+          <option value="Suresh Gowda|#PRF-LBR-102">Suresh Gowda</option>
+          <option value="Manju Nath|#PRF-LBR-103">Manju Nath</option>
+          <option value="Karthik M.|#PRF-LBR-104">Karthik M.</option>
+          <option value="Venkatesh R.|#PRF-LBR-105">Venkatesh R.</option>
+        </select>
+        <div id="selected-labours-list" class="flex flex-wrap gap-1.5 pt-0.5">
+          <span data-labour-id="#PRF-LBR-101" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Ramesh Kumar</span>
+            <button type="button" aria-label="Remove Ramesh Kumar" onclick="removeLabourChip(&#39;#PRF-LBR-101&#39;)" class="inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+            </button>
+          </span>
+          <span data-labour-id="#PRF-LBR-102" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Suresh Gowda</span>
+            <button type="button" aria-label="Remove Suresh Gowda" onclick="removeLabourChip(&#39;#PRF-LBR-102&#39;)" class="inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+            </button>
+          </span>
+        </div>
+      </div>
+
+      <!-- Grade / Rate & Quantity Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-1.5">
+          <span id="grade-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Brick Type &amp; Rate</span>
+          <select id="grade-select" onchange="recalcPayable()" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="4.5">5.7 inch Brick (₹4.5 / pc)</option>
+            <option value="4.5" selected>6 inch Brick (₹4.5 / pc)</option>
+            <option value="5">8 inch Brick (₹5 / pc)</option>
+            <option value="5">9 inch Brick (₹5 / pc)</option>
+            <option value="1.5">Fly-ash Brick (₹1.5 / pc)</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span id="qty-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Quantity (Bricks)</span>
+          <input id="qty-input" type="number" min="1" value="12500" oninput="recalcPayable()" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+      </div>
+
+      <!-- Calculated Payable & Cleanup Rule Summary -->
+      <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Calculated Payable</span>
+          <span id="payable-output" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">₹56,250</span>
+        </div>
+        <div class="flex flex-col items-end gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Month-Close Rule</span>
+          <span id="cleanup-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container whitespace-nowrap">
+            <span id="cleanup-dot" class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+            <span id="cleanup-text" data-design-text-token="label-sm" class="font-label text-label-sm">Clear on Close</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <label class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Supervisor Note (Optional)</span>
+        <input type="text" placeholder="Batch reference, tractor trip, or shift remarks..." class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </label>
+
+      <!-- Modal Footer -->
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-9 px-gutter-lg bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low whitespace-nowrap transition-colors duration-state-change">
+          Cancel
+        </button>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-1.5 h-9 px-gutter-lg bg-light-primary text-light-on-primary rounded font-label text-label-md hover:bg-light-primary-container whitespace-nowrap transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_task</span>
+          <span>Save Token</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const tokenConfigs = {
+      production: {
+        unitLabel: 'Brick Shift',
+        useShiftToggle: true,
+        units: [],
+        gradeLabel: 'Brick Type & Rate',
+        grades: [
+          { label: '5.7 inch Brick (₹4.5 / pc)', rate: 4.5 },
+          { label: '6 inch Brick (₹4.5 / pc)', rate: 4.5 },
+          { label: '8 inch Brick (₹5 / pc)', rate: 5 },
+          { label: '9 inch Brick (₹5 / pc)', rate: 5 },
+          { label: 'Fly-ash Brick (₹1.5 / pc)', rate: 1.5 }
+        ],
+        qtyLabel: 'Quantity (Bricks)',
+        defaultQty: 12500,
+        preserved: false
+      },
+      delivery: {
+        unitLabel: 'Project Site',
+        useShiftToggle: false,
+        units: ['Skyline Residency', 'Greenfield Villas', 'Apex Tech Park'],
+        gradeLabel: 'Brick & Floor Slab Rate',
+        grades: [
+          { label: 'Bricks Shifting 5/6 inch (₹1.6)', rate: 1.6 },
+          { label: 'Bricks Shifting 8/9 inch (₹2)', rate: 2 },
+          { label: 'Ground Floor 5/6 inch (₹1.6)', rate: 1.6 },
+          { label: 'Ground Floor 8/9 inch (₹2)', rate: 2 },
+          { label: '1st Floor 5/6 inch (₹2.4)', rate: 2.4 },
+          { label: '1st Floor 8/9 inch (₹3)', rate: 3 },
+          { label: '2nd Floor 5/6 inch (₹3.2)', rate: 3.2 },
+          { label: '2nd Floor 8/9 inch (₹4)', rate: 4 }
+        ],
+        qtyLabel: 'Delivered Quantity',
+        defaultQty: 4200,
+        preserved: true
+      },
+      labour: {
+        unitLabel: 'Linked Site',
+        useShiftToggle: false,
+        units: ['Greenfield Villas (Active)', 'Skyline Residency (Active)', 'Brick Yard (General)'],
+        gradeLabel: 'Shift Type & Wage',
+        grades: [
+          { label: 'Half Day (₹300 / shift)', rate: 300 },
+          { label: 'Full Day (₹600 / shift)', rate: 600 },
+          { label: 'Full Day Overtime (₹1,000 / shift)', rate: 1000 }
+        ],
+        qtyLabel: 'Number of Shifts',
+        defaultQty: 14,
+        preserved: true
+      }
+    };
+
+    function selectTokenCategory(cat) {
+      const cfg = tokenConfigs[cat];
+      if (!cfg) return;
+      document.querySelectorAll('[role="tab"][data-cat]').forEach((btn) => {
+        const active = btn.getAttribute('data-cat') === cat;
+        btn.setAttribute('aria-selected', String(active));
+        btn.classList.toggle('bg-light-surface', active);
+        btn.classList.toggle('text-light-on-surface', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('text-light-on-surface-variant', !active);
+      });
+      document.getElementById('unit-label').textContent = cfg.unitLabel;
+      const shiftToggle = document.getElementById('shift-toggle');
+      const unitSelect = document.getElementById('unit-select');
+      if (cfg.useShiftToggle) {
+        shiftToggle.classList.remove('hidden');
+        unitSelect.classList.add('hidden');
+      } else {
+        shiftToggle.classList.add('hidden');
+        unitSelect.classList.remove('hidden');
+        unitSelect.innerHTML = cfg.units.map(u => `<option>${u}</option>`).join('');
+      }
+      document.getElementById('grade-label').textContent = cfg.gradeLabel;
+      const gradeSelect = document.getElementById('grade-select');
+      gradeSelect.innerHTML = cfg.grades.map((g, i) => `<option value="${g.rate}" ${i === 1 ? 'selected' : ''}>${g.label}</option>`).join('');
+      document.getElementById('qty-label').textContent = cfg.qtyLabel;
+      document.getElementById('qty-input').value = cfg.defaultQty;
+
+      const badge = document.getElementById('cleanup-badge');
+      const dot = document.getElementById('cleanup-dot');
+      const text = document.getElementById('cleanup-text');
+      if (cfg.preserved) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-soft text-light-on-primary-soft whitespace-nowrap';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-light-primary-container';
+        text.textContent = 'Preserved';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container whitespace-nowrap';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-warning';
+        text.textContent = 'Clear on Close';
+      }
+      recalcPayable();
+    }
+
+    function selectBrickShift(shift) {
+      document.querySelectorAll('[role="radio"][data-shift]').forEach((btn) => {
+        const active = btn.getAttribute('data-shift') === shift;
+        btn.setAttribute('aria-checked', String(active));
+        btn.classList.toggle('bg-light-surface', active);
+        btn.classList.toggle('text-light-on-surface', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('text-light-on-surface-variant', !active);
+      });
+    }
+
+    function updateLabourCount() {
+      const count = document.querySelectorAll('#selected-labours-list > [data-labour-id]').length;
+      document.getElementById('labour-count').textContent = `${count} Selected`;
+    }
+
+    function addLabourChip(selectEl) {
+      const val = selectEl.value;
+      if (!val) return;
+      const [name, id] = val.split('|');
+      selectEl.value = '';
+      if (document.querySelector(`#selected-labours-list > [data-labour-id="${id}"]`)) return;
+      const list = document.getElementById('selected-labours-list');
+      const chip = document.createElement('span');
+      chip.setAttribute('data-labour-id', id);
+      chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface';
+      chip.innerHTML = `<span data-design-text-token="label-sm" class="font-label text-label-sm">${name}</span><button type="button" aria-label="Remove ${name}" onclick="removeLabourChip('${id}')" class="inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span></button>`;
+      list.appendChild(chip);
+      updateLabourCount();
+    }
+
+    function removeLabourChip(id) {
+      const chip = document.querySelector(`#selected-labours-list > [data-labour-id="${id}"]`);
+      if (chip) chip.remove();
+      updateLabourCount();
+    }
+
+    function recalcPayable() {
+      const rate = parseFloat(document.getElementById('grade-select').value) || 0;
+      const qty = parseFloat(document.getElementById('qty-input').value) || 0;
+      const total = Math.round(rate * qty);
+      document.getElementById('payable-output').textContent = '₹' + total.toLocaleString('en-IN');
+    }
+  </script>
+
+
+</body></html>

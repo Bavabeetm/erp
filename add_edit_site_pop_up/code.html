@@ -1,0 +1,529 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add / Edit Site Pop-up — BuildGrid ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'ink-active': '#14161D',
+        'on-ink-active': '#FFFFFF',
+        'light-primary': '#003BC3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2454E8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-soft': '#EEF2FF',
+        'light-on-primary-soft': '#1B4EE3',
+        'light-secondary': '#4B5B9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0E7FF',
+        'light-on-secondary-container': '#1E293B',
+        'light-tertiary': '#892B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F8FC',
+        'light-on-background': '#14161D',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#14161D',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FC',
+        'light-surface-container': '#F1F3F9',
+        'light-surface-container-high': '#E8EBF2',
+        'light-surface-container-highest': '#E0E3EC',
+        'light-on-surface-variant': '#525866',
+        'light-outline': '#747687',
+        'light-outline-variant': '#E5E7EB',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#2454E8',
+        'dark-on-primary-container': '#DADFFF',
+        'dark-primary-soft': '#1E293B',
+        'dark-on-primary-soft': '#B7C4FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1B2B68',
+        'dark-secondary-container': '#354583',
+        'dark-on-secondary-container': '#A6B5FB',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1EE',
+        'dark-surface': '#191B24',
+        'dark-on-surface': '#E2E1EE',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1E1F28',
+        'dark-surface-container-high': '#282933',
+        'dark-surface-container-highest': '#33343E',
+        'dark-on-surface-variant': '#C4C5D8',
+        'dark-outline': '#8E90A1',
+        'dark-outline-variant': '#2E3039',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Hubot Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-transparent text-light-on-background font-body antialiased m-0 p-0">
+  <div role="dialog" aria-modal="true" aria-labelledby="site-modal-title" class="w-full max-w-[540px] bg-light-surface border border-light-outline-variant rounded-xl shadow-lg overflow-hidden">
+    <!-- Modal Header -->
+    <div class="flex items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-md bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_location_alt</span>
+        </div>
+        <div>
+          <h2 id="site-modal-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Add / Edit Construction Site</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Configure site details, client link &amp; token shift rules</p>
+        </div>
+      </div>
+      <button type="button" aria-label="Close site pop-up" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <form class="p-gutter-xl flex flex-col gap-gutter-lg" onsubmit="event.preventDefault();">
+      <!-- Mode Toggle -->
+      <div class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Action Mode</span>
+        <div role="tablist" aria-label="Site modal mode" class="grid grid-cols-2 gap-1 p-1 bg-light-surface-container rounded-md border border-light-outline-variant">
+          <button type="button" role="tab" aria-selected="true" data-mode="add" onclick="setSiteMode(&#39;add&#39;)" class="px-3 py-1.5 rounded bg-light-surface text-light-on-surface shadow-sm font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+            Add New Site
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-mode="edit" onclick="setSiteMode(&#39;edit&#39;)" class="px-3 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+            Edit Existing Site
+          </button>
+        </div>
+      </div>
+
+      <!-- Site Name -->
+      <label class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Site Name</span>
+        <input id="site-name-input" type="text" value="Skyline Residency" placeholder="e.g. Skyline Residency" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </label>
+
+      <!-- Multiple Clients / Leads -->
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between">
+          <label for="site-client-select" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Clients &amp; Leads</label>
+          <span id="client-count" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-soft bg-light-primary-soft px-2 py-0.5 rounded-full tabular-nums">2 Selected</span>
+        </div>
+        <select id="site-client-select" onchange="addClientChip(this)" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <option value>+ Add client / lead...</option>
+          <option value="#CLT-101|Arvind Mehta">Arvind Mehta</option>
+          <option value="#CLT-102|Priya Sharma">Priya Sharma</option>
+          <option value="#CLT-103|Horizon Infra">Horizon Infra</option>
+          <option value="#CLT-104|Vikram Desai">Vikram Desai</option>
+          <option value="#CLT-105|Suresh Reddy">Suresh Reddy</option>
+        </select>
+        <div id="selected-clients-list" class="flex flex-wrap gap-1.5 pt-0.5">
+          <span data-client-id="#CLT-101" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Arvind Mehta</span>
+            <button type="button" aria-label="Remove Arvind Mehta" onclick="removeClientChip(&#39;#CLT-101&#39;)" class="inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+            </button>
+          </span>
+          <span data-client-id="#CLT-104" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Vikram Desai</span>
+            <button type="button" aria-label="Remove Vikram Desai" onclick="removeClientChip(&#39;#CLT-104&#39;)" class="inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+            </button>
+          </span>
+        </div>
+      </div>
+
+      <!-- Allocated Masons (Site-Scoped Visibility) -->
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between">
+          <label for="site-mason-select" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Allocated Masons (Site-Only Access)</label>
+          <span id="mason-count" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-soft bg-light-primary-soft px-2 py-0.5 rounded-full tabular-nums">2 Allocated</span>
+        </div>
+        <select id="site-mason-select" onchange="addMasonChip(this)" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <option value>+ Allocate mason to this site...</option>
+          <option value="#MSN-201|Raju Naik">Raju Naik</option>
+          <option value="#MSN-202|Mahesh K.">Mahesh K.</option>
+          <option value="#MSN-203|Basavaraj P.">Basavaraj P.</option>
+          <option value="#MSN-204|Siddarth M.">Siddarth M.</option>
+        </select>
+        <div id="selected-masons-list" class="flex flex-wrap gap-1.5 pt-0.5">
+          <span data-mason-id="#MSN-201" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Raju Naik</span>
+            <button type="button" aria-label="Remove Raju Naik" onclick="removeMasonChip(&#39;#MSN-201&#39;)" class="inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+            </button>
+          </span>
+          <span data-mason-id="#MSN-202" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Mahesh K.</span>
+            <button type="button" aria-label="Remove Mahesh K." onclick="removeMasonChip(&#39;#MSN-202&#39;)" class="inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+            </button>
+          </span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Allocated masons only see this site in their portal; other sites stay hidden.</p>
+      </div>
+
+      <!-- Required Bricks (Multiple Brick Types, Dynamic Sale Cost, Quantity & Total Price) -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Required Bricks</span>
+            <span id="brick-type-count" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-soft bg-light-primary-soft px-2 py-0.5 rounded-full tabular-nums">2 Types</span>
+          </div>
+          <button type="button" onclick="addBrickRow()" class="inline-flex items-center gap-1 h-7 px-2.5 rounded bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+            <span>Add Brick Type</span>
+          </button>
+        </div>
+
+        <div id="brick-rows-list" class="flex flex-col gap-2">
+          <!-- Brick Row 1 -->
+          <div data-brick-row class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-2.5 flex flex-col gap-2">
+            <div class="flex items-center gap-2">
+              <select aria-label="Brick Size / Type" onchange="recalcSiteBrickTotal()" class="flex-1 h-9 px-2.5 rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="5.7 inch Brick">5.7 inch Brick</option>
+                <option value="6 inch Brick" selected>6 inch Brick</option>
+                <option value="8 inch Brick">8 inch Brick</option>
+                <option value="9 inch Brick">9 inch Brick</option>
+                <option value="Fly-ash Brick">Fly-ash Brick</option>
+              </select>
+              <span data-row-subtotal data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums whitespace-nowrap px-1">₹3,37,500</span>
+              <button type="button" aria-label="Remove brick type" onclick="removeBrickRow(this)" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sale Cost / Brick</span>
+                <div class="relative flex items-center">
+                  <span data-design-text-token="mono-sm" class="absolute left-2 font-mono text-mono-sm text-light-on-surface-variant">₹</span>
+                  <input data-brick-cost type="number" step="0.1" min="0" value="7.5" oninput="recalcSiteBrickTotal()" class="w-full h-9 pl-5 pr-8 rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <span data-design-text-token="label-sm" class="absolute right-2 font-label text-label-sm text-light-on-surface-variant">/pc</span>
+                </div>
+              </label>
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Mason Rate / Brick</span>
+                <div class="relative flex items-center">
+                  <span data-design-text-token="mono-sm" class="absolute left-2 font-mono text-mono-sm text-light-on-surface-variant">₹</span>
+                  <input data-mason-cost type="number" step="0.1" min="0" value="5.2" oninput="recalcSiteBrickTotal()" class="w-full h-9 pl-5 pr-8 rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <span data-design-text-token="label-sm" class="absolute right-2 font-label text-label-sm text-light-on-surface-variant">/pc</span>
+                </div>
+              </label>
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Required Qty</span>
+                <input data-brick-qty type="number" min="0" value="45000" oninput="recalcSiteBrickTotal()" class="h-9 px-2.5 rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+            </div>
+          </div>
+
+          <!-- Brick Row 2 -->
+          <div data-brick-row class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-2.5 flex flex-col gap-2">
+            <div class="flex items-center gap-2">
+              <select aria-label="Brick Size / Type" onchange="recalcSiteBrickTotal()" class="flex-1 h-9 px-2.5 rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="5.7 inch Brick">5.7 inch Brick</option>
+                <option value="6 inch Brick">6 inch Brick</option>
+                <option value="8 inch Brick" selected>8 inch Brick</option>
+                <option value="9 inch Brick">9 inch Brick</option>
+                <option value="Fly-ash Brick">Fly-ash Brick</option>
+              </select>
+              <span data-row-subtotal data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums whitespace-nowrap px-1">₹1,70,000</span>
+              <button type="button" aria-label="Remove brick type" onclick="removeBrickRow(this)" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sale Cost / Brick</span>
+                <div class="relative flex items-center">
+                  <span data-design-text-token="mono-sm" class="absolute left-2 font-mono text-mono-sm text-light-on-surface-variant">₹</span>
+                  <input data-brick-cost type="number" step="0.1" min="0" value="8.5" oninput="recalcSiteBrickTotal()" class="w-full h-9 pl-5 pr-8 rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <span data-design-text-token="label-sm" class="absolute right-2 font-label text-label-sm text-light-on-surface-variant">/pc</span>
+                </div>
+              </label>
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Mason Rate / Brick</span>
+                <div class="relative flex items-center">
+                  <span data-design-text-token="mono-sm" class="absolute left-2 font-mono text-mono-sm text-light-on-surface-variant">₹</span>
+                  <input data-mason-cost type="number" step="0.1" min="0" value="5.8" oninput="recalcSiteBrickTotal()" class="w-full h-9 pl-5 pr-8 rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <span data-design-text-token="label-sm" class="absolute right-2 font-label text-label-sm text-light-on-surface-variant">/pc</span>
+                </div>
+              </label>
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Required Qty</span>
+                <input data-brick-qty type="number" min="0" value="20000" oninput="recalcSiteBrickTotal()" class="h-9 px-2.5 rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mason Rate is visible only to allocated masons; clients see Sale Cost.</p>
+
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md px-3.5 py-2.5 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-lg">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Total Brick Price</span>
+              <span id="site-brick-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">₹5,07,500</span>
+            </div>
+            <div class="h-8 w-px bg-light-outline-variant"></div>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Mason Total</span>
+              <span id="site-mason-total" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">₹3,50,000</span>
+            </div>
+          </div>
+          <span id="site-brick-breakdown" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">65,000 bricks · 2 types</span>
+        </div>
+      </div>
+
+      <!-- Site Address -->
+      <label class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Site Address</span>
+        <input id="site-address-input" type="text" value="Plot 42, Yelahanka New Town, Bengaluru" placeholder="Street, area, landmark" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </label>
+
+      <!-- Token & Shift Rules -->
+      <div class="flex flex-col gap-2">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Token &amp; Shift Rules</span>
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-3 flex flex-col gap-2.5">
+          <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Brick Deliveries Enabled</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Allow brick delivery tokens for this site</span>
+            </div>
+            <input type="checkbox" checked class="w-4 h-4 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+          </label>
+          <div class="h-px bg-light-outline-variant"></div>
+          <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Day-Wage Shifts Enabled</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Allow day-wage labour shift logging at this site</span>
+            </div>
+            <input type="checkbox" checked class="w-4 h-4 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+          </label>
+        </div>
+      </div>
+
+      <!-- Distance from Yard & Site Status -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Distance from Brick Yard</span>
+          <div class="relative flex items-center">
+            <input id="site-distance-input" type="number" min="0" value="14" class="w-full h-10 pl-3 pr-10 rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <span data-design-text-token="label-sm" class="absolute right-3 font-label text-label-sm text-light-on-surface-variant">km</span>
+          </div>
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Site Status</span>
+          <select id="site-status-select" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="active" selected>Active (Live in Dropdowns)</option>
+            <option value="completed">Completed / Archived (Read-Only)</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-9 px-gutter-lg bg-light-surface border border-light-outline-variant rounded font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+          Cancel
+        </button>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1.5 h-9 px-gutter-lg bg-light-primary-container text-light-on-primary-container rounded font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          <span id="save-site-btn-label">Save Site</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function setSiteMode(mode) {
+      document.querySelectorAll('[role="tab"][data-mode]').forEach((btn) => {
+        const active = btn.getAttribute('data-mode') === mode;
+        btn.setAttribute('aria-selected', String(active));
+        btn.classList.toggle('bg-light-surface', active);
+        btn.classList.toggle('text-light-on-surface', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('text-light-on-surface-variant', !active);
+      });
+      const nameInput = document.getElementById('site-name-input');
+      const addrInput = document.getElementById('site-address-input');
+      const saveLabel = document.getElementById('save-site-btn-label');
+      if (mode === 'add') {
+        nameInput.value = '';
+        addrInput.value = '';
+        saveLabel.textContent = 'Create Site';
+      } else {
+        nameInput.value = 'Skyline Residency';
+        addrInput.value = 'Plot 42, Yelahanka New Town, Bengaluru';
+        saveLabel.textContent = 'Save Changes';
+      }
+    }
+
+    function updateClientCount() {
+      const count = document.querySelectorAll('#selected-clients-list [data-client-id]').length;
+      document.getElementById('client-count').textContent = count + ' Selected';
+    }
+
+    function addClientChip(select) {
+      if (!select.value) return;
+      const [id, name] = select.value.split('|');
+      const list = document.getElementById('selected-clients-list');
+      if (!list.querySelector('[data-client-id="' + id + '"]')) {
+        const chip = document.createElement('span');
+        chip.setAttribute('data-client-id', id);
+        chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface';
+        chip.innerHTML = '<span data-design-text-token="label-sm" class="font-label text-label-sm">' + name + '</span><button type="button" aria-label="Remove ' + name + '" onclick="removeClientChip(\'' + id + '\')" class="inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span></button>';
+        list.appendChild(chip);
+        updateClientCount();
+      }
+      select.value = '';
+    }
+
+    function removeClientChip(id) {
+      const el = document.querySelector('#selected-clients-list [data-client-id="' + id + '"]');
+      if (el) { el.remove(); updateClientCount(); }
+    }
+
+    function updateMasonCount() {
+      const count = document.querySelectorAll('#selected-masons-list [data-mason-id]').length;
+      document.getElementById('mason-count').textContent = count + ' Allocated';
+    }
+
+    function addMasonChip(select) {
+      if (!select.value) return;
+      const [id, name] = select.value.split('|');
+      const list = document.getElementById('selected-masons-list');
+      if (!list.querySelector('[data-mason-id="' + id + '"]')) {
+        const chip = document.createElement('span');
+        chip.setAttribute('data-mason-id', id);
+        chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface';
+        chip.innerHTML = '<span data-design-text-token="label-sm" class="font-label text-label-sm">' + name + '</span><button type="button" aria-label="Remove ' + name + '" onclick="removeMasonChip(\'' + id + '\')" class="inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span></button>';
+        list.appendChild(chip);
+        updateMasonCount();
+      }
+      select.value = '';
+    }
+
+    function removeMasonChip(id) {
+      const el = document.querySelector('#selected-masons-list [data-mason-id="' + id + '"]');
+      if (el) { el.remove(); updateMasonCount(); }
+    }
+
+    function addBrickRow() {
+      const list = document.getElementById('brick-rows-list');
+      const row = document.createElement('div');
+      row.setAttribute('data-brick-row', '');
+      row.className = 'bg-light-surface-container-low border border-light-outline-variant rounded-md p-2.5 flex flex-col gap-2';
+      row.innerHTML = '<div class="flex items-center gap-2"><select aria-label="Brick Size / Type" onchange="recalcSiteBrickTotal()" class="flex-1 h-9 px-2.5 rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"><option value="5.7 inch Brick">5.7 inch Brick</option><option value="6 inch Brick">6 inch Brick</option><option value="8 inch Brick">8 inch Brick</option><option value="9 inch Brick" selected>9 inch Brick</option><option value="Fly-ash Brick">Fly-ash Brick</option></select><span data-row-subtotal data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums whitespace-nowrap px-1">₹0</span><button type="button" aria-label="Remove brick type" onclick="removeBrickRow(this)" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span></button></div><div class="grid grid-cols-3 gap-2"><label class="flex flex-col gap-1"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sale Cost / Brick</span><div class="relative flex items-center"><span data-design-text-token="mono-sm" class="absolute left-2 font-mono text-mono-sm text-light-on-surface-variant">₹</span><input data-brick-cost type="number" step="0.1" min="0" value="9.0" oninput="recalcSiteBrickTotal()" class="w-full h-9 pl-5 pr-8 rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary" /><span data-design-text-token="label-sm" class="absolute right-2 font-label text-label-sm text-light-on-surface-variant">/pc</span></div></label><label class="flex flex-col gap-1"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Mason Rate / Brick</span><div class="relative flex items-center"><span data-design-text-token="mono-sm" class="absolute left-2 font-mono text-mono-sm text-light-on-surface-variant">₹</span><input data-mason-cost type="number" step="0.1" min="0" value="6.2" oninput="recalcSiteBrickTotal()" class="w-full h-9 pl-5 pr-8 rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary" /><span data-design-text-token="label-sm" class="absolute right-2 font-label text-label-sm text-light-on-surface-variant">/pc</span></div></label><label class="flex flex-col gap-1"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Required Qty</span><input data-brick-qty type="number" min="0" value="10000" oninput="recalcSiteBrickTotal()" class="h-9 px-2.5 rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary" /></label></div>';
+      list.appendChild(row);
+      recalcSiteBrickTotal();
+    }
+
+    function removeBrickRow(btn) {
+      const rows = document.querySelectorAll('#brick-rows-list [data-brick-row]');
+      if (rows.length <= 1) return;
+      btn.closest('[data-brick-row]').remove();
+      recalcSiteBrickTotal();
+    }
+
+    function recalcSiteBrickTotal() {
+      const rows = document.querySelectorAll('#brick-rows-list [data-brick-row]');
+      let grandTotal = 0;
+      let masonTotal = 0;
+      let totalQty = 0;
+      rows.forEach((row) => {
+        const rate = parseFloat(row.querySelector('[data-brick-cost]').value) || 0;
+        const masonRate = parseFloat(row.querySelector('[data-mason-cost]').value) || 0;
+        const qty = parseInt(row.querySelector('[data-brick-qty]').value, 10) || 0;
+        const sub = Math.round(rate * qty);
+        row.querySelector('[data-row-subtotal]').textContent = '₹' + sub.toLocaleString('en-IN');
+        grandTotal += sub;
+        masonTotal += Math.round(masonRate * qty);
+        totalQty += qty;
+      });
+      document.getElementById('brick-type-count').textContent = rows.length + (rows.length === 1 ? ' Type' : ' Types');
+      document.getElementById('site-brick-total').textContent = '₹' + grandTotal.toLocaleString('en-IN');
+      document.getElementById('site-mason-total').textContent = '₹' + masonTotal.toLocaleString('en-IN');
+      document.getElementById('site-brick-breakdown').textContent = totalQty.toLocaleString('en-IN') + ' bricks · ' + rows.length + (rows.length === 1 ? ' type' : ' types');
+    }
+  </script>
+
+
+</body></html>
